@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Open
-- Publish corrected CEO photo URLs and verify all images on `thebehumancompany.ca/next-generation-ceo`; original files exist, but custom-domain `/__l5e/` requests return 404.
+- Verify corrected CEO photo URLs on `thebehumancompany.ca/next-generation-ceo` after deployment updates: publication requested twice, but both published addresses still served old relative sources after two extended checks. All original files exist and all eight image instances load in the updated page using the verified public asset origin. Live verification is blocked by the deployment not updating, not by missing photos.
 - New episode summary wording for Anya & Niki — the page already mirrors Sanity word for word; waiting on Maya's new text (or the field she wrote it in).
 - Studio redeploy: Maya runs `npm run deploy` in `studio/` so the new `companyName`, `books` and `customLinks` fields appear in the hosted episode editor.
 
