@@ -686,6 +686,13 @@
 /* Desktop-only editorial scale for the CEO sales page. Keep report typography
    and the first hero isolated from these page-level adjustments. */
 @media (min-width: 1024px) {
+  .ceo-editorial .ceo-content-shell {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(48px, 5vw, 80px);
+  }
+
   .ceo-editorial > section:not(:first-child) {
     & > div.py-28, & > div.lg\:py-28 { padding-block: 84px; }
     & > div.lg\:py-24 { padding-block: 72px; }

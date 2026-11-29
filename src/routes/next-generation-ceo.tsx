@@ -33,7 +33,7 @@ export const Route = createFileRoute("/next-generation-ceo")({
   component: CeoPage,
 });
 
-const SHELL = "mx-auto max-w-[1400px] px-5 sm:px-8";
+const SHELL = "ceo-content-shell mx-auto max-w-[1400px] px-5 sm:px-8";
 const PAY_FULL_HREF = "https://buy.stripe.com/fZu4gA8OD8hPbjkfD23F613";
 const PAY_INSTALLMENTS_HREF = "https://buy.stripe.com/eVqeVe6Gvbu11IK2Qg3F612";
 const TALK_TO_SHANE_HREF = "https://calendly.com/thebehumancompany/the-next-generation-ceo";
