@@ -474,7 +474,7 @@ function CeoPage() {
       </section>
 
       {/* OPERATOR */}
-      <section className="ceo-major section-cream">
+      <section className="ceo-operator ceo-major section-cream">
         <div className={`${SHELL} grid gap-12 py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-28`}>
           <div className="lg:col-span-2">
             <Label tone="muted">Your Chief AI Officer</Label>

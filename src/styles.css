@@ -879,6 +879,12 @@
 
 /* One shared composition for the experience section; preserve smaller-screen order. */
 @media (min-width: 1200px) {
+  .ceo-editorial > .ceo-operator:not(:first-child) > .ceo-content-shell > div > h2.type-h2-caps {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+    & > span { white-space: nowrap; }
+  }
   .ceo-editorial > .ceo-experience > .ceo-content-shell {
     display: flex;
     flex-direction: column;
@@ -891,7 +897,8 @@
       order: 0;
       max-width: none;
       text-align: left;
-      & > span { display: block; }
+      white-space: nowrap;
+      & > span { display: inline; }
     }
     & > p.type-body {
       order: 1;
