@@ -538,6 +538,23 @@ function CeoPage() {
         </div>
       </section>
 
+      {/* VIDEO */}
+      <section className="section-cream border-t border-ink/10">
+        <div className={`${SHELL} py-20 lg:py-28`}>
+          <div className="aspect-video w-full overflow-hidden bg-ink">
+            <iframe
+              src="https://www.youtube.com/embed/5DzL2z4rKxI"
+              title="The Next Generation CEO"
+              className="h-full w-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* EXPERIENCE BEHIND THE PROGRAM */}
       <section className="section-cream border-t border-ink/10">
         <div className={`${SHELL} py-20 lg:py-28`}>
