@@ -14,7 +14,7 @@
 - Judged fine, left alone: "Where this fits" (2 lines), "Technology will keep advancing. Humanity has to advance with it." (deliberate stanzas), all `/about-the-founder` chapter headings (2 lines each).
 
 ## Done
-- All Y’alls desktop testimonial/results composition: quote left and results right in a shared 55/45 grid at 1200px and above; preserve copy and smaller-screen layout.
+- All Y’alls desktop composition: quote aligned with stacked changes/results in a centered 1200px grid with 52/42 columns and 6% gap; preserve copy and smaller-screen layout.
 - Experience section desktop-only composition: one centered 1200px wrapper, two-line left-aligned heading, unchanged paragraph above centered equal portraits, 28px/36px text-to-image spacing and 16px caption spacing. Verified at eight widths; other section dimensions and all layouts below 1200px unchanged. Not yet published.
 - CEO calmer large-desktop refinement: major/supporting heading hierarchy, tighter supporting-section rhythm, centered 960px video, balanced compact portraits, streamlined lists/curriculum, smaller lower-page payment buttons and aligned value columns. Checked at 1200px, 1440px, 1600px and 1920px; all copy retained, controls tested and layouts unchanged at 393px, 820px, 1168px and 1199px. Not yet published.
 - CEO desktop content alignment: all section wrappers share a centered 1360px maximum-width grid with balanced horizontal padding and full-width backgrounds. Heading typography and wording preserved; mobile/tablet dimensions unchanged at 393px and 820px. Verified at 1168px, 1440px and 1600px with no horizontal overflow.

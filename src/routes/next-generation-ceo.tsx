@@ -548,7 +548,6 @@ function CeoPage() {
                 {[
                   ["The challenge", "All Y’alls was growing with a small team. There weren’t enough people to keep up with marketing, content and operations, and too much depended on too few hands."],
                   ["What we found", "Systems and operations didn’t connect, and the business was still running the old way, with no foundation for AI or agents to build on."],
-                  ["What we changed", "We streamlined systems and operations so the business runs more simply, then built a new AI operations division to move the company toward an agentic operating model."],
                 ].map(([k, v]) => (
                   <div key={k} className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
                     <dt className="type-label-caps pt-1 text-ink">{k}</dt>
@@ -559,6 +558,10 @@ function CeoPage() {
               </div>
               <div className="ceo-case-study-testimonial">
                 <dl className="ceo-case-study-results">
+                  <div className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+                    <dt className="type-label-caps pt-1 text-ink">What we changed</dt>
+                    <dd className="type-body text-ink/80">We streamlined systems and operations so the business runs more simply, then built a new AI operations division to move the company toward an agentic operating model.</dd>
+                  </div>
                   <div className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
                     <dt className="type-label-caps pt-1 text-ink">The results</dt>
                     <dd className="type-body text-ink/80">Less operational complexity and a company that moves faster. And All Y’alls recently secured a major Walmart contract, with operations built to handle the growth.</dd>

@@ -910,21 +910,25 @@
   }
 }
 
-/* Keep the case-study footer independent of its existing image and story grid. */
+/* Align the quote with the stacked changes/results without altering the story grid. */
 @media (min-width: 1200px) {
   .ceo-editorial .ceo-case-study-content { display: contents; }
   .ceo-editorial > .ceo-case-study > .ceo-content-shell .ceo-case-study-testimonial {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 52fr) minmax(0, 42fr);
     align-items: start;
-    column-gap: 56px;
+    column-gap: 6%;
     & > blockquote {
       grid-column: 1;
       grid-row: 1;
       margin: 0;
       padding-left: 24px;
       & > p { margin-top: 0; }
+      & > footer { margin-top: 16px; }
     }
     & > .ceo-case-study-results {
       grid-column: 2;
@@ -935,6 +939,11 @@
         border-bottom: 0;
         padding-block: 0;
         & > dt { padding-top: 0; }
+        & + div {
+          margin-top: 20px;
+          padding-top: 20px;
+          border-top: 1px solid var(--hairline-dark);
+        }
       }
     }
   }
