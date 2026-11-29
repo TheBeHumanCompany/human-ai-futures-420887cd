@@ -51,7 +51,7 @@ function HeroCtas() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <a href={PAY_FULL_HREF} className={pay}>Pay in full</a>
-          <span className={note}>Save $200</span>
+          <span className={note}>$3,500</span>
         </div>
         <div>
           <a href={PAY_INSTALLMENTS_HREF} className={pay}>Pay in 2 installments</a>
