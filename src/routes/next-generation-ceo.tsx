@@ -5,7 +5,6 @@ import * as React from "react";
 import { BOOKING_URL_15MIN } from "@/lib/booking";
 import boardroom from "@/assets/ceo-boardroom.jpg";
 import brettPhoto from "@/assets/brett-christoffel.png";
-import shaneBookshelf from "@/assets/shane-bookshelf.png.asset.json";
 import curvesTruck from "@/assets/shane-curves-truck.jpg.asset.json";
 import shaneTeaching from "@/assets/shane-teaching.jpg.asset.json";
 import shanePlaid from "@/assets/shane-portrait-plaid.jpg.asset.json";
@@ -338,13 +337,16 @@ function CeoPage() {
           </div>
         </div>
         <div className={`${SHELL} pb-16 lg:pb-20`}>
-          <div className="relative grid aspect-video place-items-center overflow-hidden rounded-sm bg-ink">
-            <img src={boardroom} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40" />
-            <div className="relative px-6 text-center">
-              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-lime text-ink" aria-hidden>▶</span>
-              <p className="type-h3-caps-light mt-6 text-cream">“Your next competitor might have half your staff.”</p>
-              <p className="type-label-caps mt-3 text-cream/60">Video from Shane · coming soon</p>
-            </div>
+          <div className="relative aspect-video w-full overflow-hidden bg-ink">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/rDSXVU22xME?rel=0"
+              title="Video from Shane: The Next Generation CEO"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="absolute inset-0 h-full w-full border-0"
+            />
           </div>
         </div>
       </section>
@@ -451,10 +453,7 @@ function CeoPage() {
             <Label tone="muted">Your Chief AI Officer</Label>
             <h2 className="type-h2-caps mt-4 max-w-none"><span className="block">I’ve always been an operator</span> <span className="mt-4 block">That’s exactly how I approach AI</span></h2>
           </div>
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <img src={shaneBookshelf.url} alt="Shane Jeremy James in front of his bookshelf" loading="lazy" className="aspect-[4/5] w-full object-cover object-[50%_30%]" />
-          </div>
-          <div>
+          <div className="lg:col-span-2 lg:max-w-4xl">
             <P className="text-ink/80">I’m Shane Jeremy James, founder and CEO of The Be Human Company. I’ve spent more than 20 years building, running and growing businesses. A few highlights:</P>
             <div className="mt-8">
               <Bullets items={HIGHLIGHTS} dark={false} variant="dot" />
