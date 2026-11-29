@@ -839,7 +839,7 @@ function CeoPage() {
       {/* VALUE */}
       <section className="section-ink">
         <div className={`${SHELL} py-20 lg:py-28`}>
-          <h2 className="type-h1-condensed max-w-[16ch] lg:max-w-none">What this is worth to you</h2>
+          <h2 className="type-h1-condensed max-w-[16ch] lg:max-w-none">WHAT IS THIS WORTH TO YOU?</h2>
           <P className="mt-6 text-foreground/80">Let’s talk about the return, because that’s what a CEO should be asking.</P>
           <div className="mt-12 grid gap-10 border-t border-border pt-10 md:grid-cols-3">
             {[
