@@ -38,6 +38,41 @@ const SHELL = "mx-auto max-w-[1400px] px-5 sm:px-8";
 /** Checkout link not supplied yet — seats route to the enrollment section. */
 const RESERVE_HREF = "#enroll";
 
+/** Payment links not supplied yet — add the checkout URLs here when ready. */
+const PAY_FULL_HREF = RESERVE_HREF;
+const PAY_INSTALLMENTS_HREF = RESERVE_HREF;
+const TALK_TO_SHANE_HREF = "https://calendly.com/thebehumancompany/the-next-generation-ceo";
+
+function HeroCtas() {
+  const pay =
+    "flex w-full items-center justify-center rounded-[10px] bg-lime px-7 py-4 text-sm font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-lime/85";
+  const note = "type-label-caps mt-2 block text-center text-cream/70";
+  return (
+    <div className="w-full max-w-[560px]">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <a href={PAY_FULL_HREF} className={pay}>Pay in full</a>
+          <span className={note}>Save $200</span>
+        </div>
+        <div>
+          <a href={PAY_INSTALLMENTS_HREF} className={pay}>Pay in 2 installments</a>
+          <span className={note}>$1,850 × 2 months</span>
+        </div>
+      </div>
+      <div className="mt-5 flex justify-center">
+        <a
+          href={TALK_TO_SHANE_HREF}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex w-full items-center justify-center rounded-[10px] border border-cream bg-transparent px-7 py-4 text-sm font-bold uppercase tracking-[0.08em] text-cream transition-colors hover:bg-cream hover:text-ink sm:w-auto sm:min-w-[272px]"
+        >
+          Talk to Shane first
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function Ctas({ tone = "ink", reserveOnly = false }: { tone?: "ink" | "cream"; reserveOnly?: boolean }) {
   const outline =
     tone === "ink"
@@ -260,7 +295,7 @@ function CeoPage() {
             A private founding program for 8 CEOs
           </p>
           <div className="mt-10">
-            <Ctas />
+            <HeroCtas />
           </div>
         </div>
         <div className="border-t border-cream/15 bg-ink/80 backdrop-blur-sm">
