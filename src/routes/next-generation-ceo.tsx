@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
 
 import boardroom from "@/assets/ceo-boardroom.jpg";
+import shaneVideoCover from "@/assets/shane-next-generation-ceo-video-cover.jpg.asset.json";
 import brettPhoto from "@/assets/brett-christoffel.png";
 import curvesTruck from "@/assets/shane-curves-truck.jpg.asset.json";
 import shaneTeaching from "@/assets/shane-teaching.jpg.asset.json";
@@ -205,12 +206,14 @@ function VideoSection() {
           className="absolute inset-0 grid place-items-center overflow-hidden bg-ink px-6 text-center"
         >
           <img
-            src={boardroom}
+            src={shaneVideoCover.url}
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover opacity-40"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
+          <span aria-hidden="true" className="absolute inset-0 bg-ink/35" />
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-ink/10" />
           <span className="relative block">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-lime text-ink" aria-hidden="true">
               ▶
@@ -341,7 +344,8 @@ function CeoPage() {
 
       {/* INTRO */}
       <section className="section-cream">
-        <div className={`${SHELL} grid gap-6 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:py-20`}>
+        <div className={`${SHELL} py-16 lg:py-20`}>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
           <div>
             <span className="type-eyebrow-rule mt-0 block" aria-hidden />
             <h2 className="mt-5 max-w-[22ch] font-display text-[clamp(1.875rem,3.4vw,2.75rem)] font-medium normal-case leading-[1.15] tracking-[-0.005em] text-ink text-balance">
@@ -359,6 +363,10 @@ function CeoPage() {
               Only eight seats, and only one company per industry. Enrollment closes Friday, December 11, and your assessments start the day you join.
             </P>
             <PaymentCtas tone="cream" />
+          </div>
+          </div>
+          <div className="mt-10 lg:mt-12">
+            <VideoSection />
           </div>
         </div>
       </section>
@@ -547,13 +555,6 @@ function CeoPage() {
               </blockquote>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* VIDEO */}
-      <section className="section-cream border-t border-ink/10">
-        <div className={`${SHELL} py-20 lg:py-28`}>
-          <VideoSection />
         </div>
       </section>
 
