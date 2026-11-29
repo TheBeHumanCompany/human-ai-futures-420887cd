@@ -886,31 +886,36 @@
     & > span { white-space: nowrap; }
   }
   .ceo-editorial > .ceo-experience > .ceo-content-shell {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "paragraph" "portraits";
     width: 100%;
     max-width: 1200px;
     margin-inline: auto;
     padding-block: 40px 52px;
 
     & > h2 {
-      order: 0;
+      grid-area: heading;
+      width: 100%;
       max-width: none;
       text-align: left;
       white-space: nowrap;
       & > span { display: inline; }
     }
     & > p.type-body {
-      order: 1;
+      grid-area: paragraph;
+      justify-self: start;
+      width: 100%;
       max-width: 720px;
       margin: 28px 0 0;
       text-align: left;
     }
     & > .grid {
-      order: 2;
+      grid-area: portraits;
+      justify-self: center;
       width: 100%;
       max-width: 640px;
-      margin: 36px auto 0;
+      margin: 36px 0 0;
       gap: 36px;
       & figcaption { margin-top: 16px; }
     }

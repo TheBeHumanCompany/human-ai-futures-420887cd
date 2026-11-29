@@ -25,7 +25,7 @@ The scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki. Do
 - Scope CEO desktop editorial refinements under `.ceo-editorial` at widths of 1024px and above; this preserves mobile styling and other pages' typography.
 - Apply the CEO major/supporting section hierarchy and compact video/CTA treatments only at 1200px and above to preserve the existing smaller-desktop layout.
 - Use the shared CEO content shell for the centered desktop grid; keep section backgrounds full-bleed and typography alignment independent of container alignment.
-- The CEO experience section uses its existing shell as one desktop composition; visual ordering at 1200px preserves the smaller-screen paragraph placement.
+- The CEO experience section uses named desktop grid areas in its existing shell for heading, paragraph and portraits; the 1200px boundary preserves smaller-screen paragraph placement.
 - At 1200px and above, keep the operator heading full-width with two nonwrapping spans and the experience heading on one line; this avoids inherited narrow heading limits.
 - Keep the CEO case-study quote aligned with stacked changes/results in a separate centered grid at 1200px and above; smaller screens retain the original story-column order.
 - Keep Blueprint assessment composition in its own desktop-only styling scope so deliverables and smaller-screen layouts remain independent.

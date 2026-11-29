@@ -14,6 +14,7 @@
 - Judged fine, left alone: "Where this fits" (2 lines), "Technology will keep advancing. Humanity has to advance with it." (deliberate stanzas), all `/about-the-founder` chapter headings (2 lines each).
 
 ## Done
+- Experience desktop order reinforced with named grid areas: one-line heading, left-aligned 720px paragraph and centered equal portraits with 28px/36px gaps; smaller-screen layout preserved.
 - Desktop heading wrap correction: full-width two-line operator heading and single-line experience heading at 1200px and above; preserve heading fonts and smaller-screen layouts.
 - All Y’alls desktop composition: quote aligned with stacked changes/results in a centered 1200px grid with 52/42 columns and 6% gap; preserve copy and smaller-screen layout.
 - Experience section desktop-only composition: one centered 1200px wrapper, two-line left-aligned heading, unchanged paragraph above centered equal portraits, 28px/36px text-to-image spacing and 16px caption spacing. Verified at eight widths; other section dimensions and all layouts below 1200px unchanged. Not yet published.
