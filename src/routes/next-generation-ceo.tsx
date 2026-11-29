@@ -564,11 +564,15 @@ function CeoPage() {
           <h2 className="type-h2-caps max-w-[20ch] text-ink">The experience behind the program</h2>
           <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 items-start gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-8">
             <figure className="min-w-0">
-              <img src={shanePlaid.url} alt="Shane Jeremy James" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+              <div className="aspect-[4/5] w-full overflow-hidden">
+                <img src={shanePlaid.url} alt="Shane Jeremy James" loading="lazy" className="block h-full w-full object-cover object-top" />
+              </div>
               <figcaption className="type-label-caps mt-4 text-ink/50">Shane Jeremy James</figcaption>
             </figure>
             <figure className="min-w-0">
-              <img src={kanePhoto.url} alt="Kane Minkus" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+              <div className="aspect-[4/5] w-full overflow-hidden">
+                <img src={kanePhoto.url} alt="Kane Minkus" loading="lazy" className="block h-full w-full object-cover object-top" />
+              </div>
               <figcaption className="type-label-caps mt-4 text-ink/50">Kane Minkus</figcaption>
             </figure>
           </div>
