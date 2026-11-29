@@ -533,13 +533,14 @@ function CeoPage() {
       </section>
 
       {/* CASE STUDY */}
-      <section className="ceo-supporting section-cream">
+      <section className="ceo-supporting ceo-case-study section-cream">
         <div className={`${SHELL} py-20 lg:py-28`}>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,36fr)_minmax(0,62fr)] lg:gap-16">
+          <div className="ceo-case-study-grid grid gap-12 lg:grid-cols-[minmax(0,36fr)_minmax(0,62fr)] lg:gap-16">
             <div>
               <img src={brettPhoto} alt="Brett Christoffel, Founder, All Y’alls Foods" loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
             </div>
-            <div>
+            <div className="ceo-case-study-content">
+              <div>
               <Label tone="muted">Client story</Label>
               <h2 className="type-h2-caps mt-4">Case study: All Y’alls Foods</h2>
               <P className="mt-5 text-ink/80">All Y’alls Foods is a Texas plant-protein food company. I’m an equity partner, so I have a real stake in how it runs.</P>
@@ -548,7 +549,6 @@ function CeoPage() {
                   ["The challenge", "All Y’alls was growing with a small team. There weren’t enough people to keep up with marketing, content and operations, and too much depended on too few hands."],
                   ["What we found", "Systems and operations didn’t connect, and the business was still running the old way, with no foundation for AI or agents to build on."],
                   ["What we changed", "We streamlined systems and operations so the business runs more simply, then built a new AI operations division to move the company toward an agentic operating model."],
-                  ["The results", "Less operational complexity and a company that moves faster. And All Y’alls recently secured a major Walmart contract, with operations built to handle the growth."],
                 ].map(([k, v]) => (
                   <div key={k} className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
                     <dt className="type-label-caps pt-1 text-ink">{k}</dt>
@@ -556,10 +556,19 @@ function CeoPage() {
                   </div>
                 ))}
               </dl>
+              </div>
+              <div className="ceo-case-study-testimonial">
+                <dl className="ceo-case-study-results">
+                  <div className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+                    <dt className="type-label-caps pt-1 text-ink">The results</dt>
+                    <dd className="type-body text-ink/80">Less operational complexity and a company that moves faster. And All Y’alls recently secured a major Walmart contract, with operations built to handle the growth.</dd>
+                  </div>
+                </dl>
               <blockquote className="mt-10 border-l-2 border-lime pl-6 sm:ml-6 lg:pl-8">
                 <p className="type-body-lg text-ink">“I’ve worked with Shane for over three years. He’s helped scale our business with marketing and content and helped build our operations, so it was great to have him and his team come in and build a completely new AI operations division. He’s someone I trust completely, and I recently gave him more equity in our company.”</p>
                 <footer className="type-label-caps mt-5 text-ink/60">Brett Christoffel, Founder, All Y’alls Foods</footer>
               </blockquote>
+              </div>
             </div>
           </div>
         </div>

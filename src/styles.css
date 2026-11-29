@@ -910,6 +910,37 @@
   }
 }
 
+/* Keep the case-study footer independent of its existing image and story grid. */
+@media (min-width: 1200px) {
+  .ceo-editorial .ceo-case-study-content { display: contents; }
+  .ceo-editorial > .ceo-case-study > .ceo-content-shell .ceo-case-study-testimonial {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    align-items: start;
+    column-gap: 56px;
+    & > blockquote {
+      grid-column: 1;
+      grid-row: 1;
+      margin: 0;
+      padding-left: 24px;
+      & > p { margin-top: 0; }
+    }
+    & > .ceo-case-study-results {
+      grid-column: 2;
+      grid-row: 1;
+      & > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        border-bottom: 0;
+        padding-block: 0;
+        & > dt { padding-top: 0; }
+      }
+    }
+  }
+  .ceo-editorial .ceo-case-study-grid { row-gap: 36px; }
+}
+
 /* Important type utilities already on these headings live in Tailwind layers.
    Base-layer important overrides outrank them only at the new desktop boundary. */
 @layer base {
