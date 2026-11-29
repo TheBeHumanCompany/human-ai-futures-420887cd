@@ -200,6 +200,50 @@ function PersuasionStatement({
   );
 }
 
+const VIDEO_EMBED_URL = "https://www.youtube.com/embed/rDSXVU22xME?autoplay=1&rel=0";
+
+function VideoSection() {
+  const [playing, setPlaying] = React.useState(false);
+
+  return (
+    <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-ink">
+      {playing ? (
+        <iframe
+          src={VIDEO_EMBED_URL}
+          title="The Next Generation CEO"
+          className="absolute inset-0 h-full w-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          aria-label="Play the video from Shane"
+          className="absolute inset-0 grid place-items-center overflow-hidden bg-ink px-6 text-center"
+        >
+          <img
+            src={boardroom}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover opacity-40"
+          />
+          <span className="relative block">
+            <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-lime text-ink" aria-hidden="true">
+              ▶
+            </span>
+            <span className="type-h3-caps-light mt-6 block text-cream">
+              “Your next competitor might have half your staff.”
+            </span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 const FAMILIAR = [
   "You’re using AI every day, but you can’t point to what it has actually changed in the business.",
   "Everything still runs through you, and your week disappears into questions and decisions that land back on your desk.",
@@ -334,19 +378,6 @@ function CeoPage() {
               Only eight seats, and only one company per industry. Enrollment closes Friday, December 11, and your assessments start the day you join.
             </P>
             <Ctas tone="cream" />
-          </div>
-        </div>
-        <div className={`${SHELL} pb-16 lg:pb-20`}>
-          <div className="relative aspect-video w-full overflow-hidden bg-ink">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/rDSXVU22xME?rel=0"
-              title="Video from Shane: The Next Generation CEO"
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="absolute inset-0 h-full w-full border-0"
-            />
           </div>
         </div>
       </section>
@@ -541,17 +572,7 @@ function CeoPage() {
       {/* VIDEO */}
       <section className="section-cream border-t border-ink/10">
         <div className={`${SHELL} py-20 lg:py-28`}>
-          <div className="aspect-video w-full overflow-hidden bg-ink">
-            <iframe
-              src="https://www.youtube.com/embed/5DzL2z4rKxI"
-              title="The Next Generation CEO"
-              className="h-full w-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              loading="lazy"
-            />
-          </div>
+          <VideoSection />
         </div>
       </section>
 
