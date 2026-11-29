@@ -855,16 +855,6 @@
     & .ceo-video { max-width: 960px; margin-inline: auto; }
     & .ceo-content-shell > div:has(> .ceo-video) { margin-block: 36px 8px; }
 
-    & .ceo-supporting .grid:has(> figure > div.aspect-\[4\/5\]) {
-      max-width: 640px;
-      gap: 28px;
-      margin-top: 28px;
-    }
-    & .ceo-supporting .grid:has(> figure > div.aspect-\[4\/5\]) + p {
-      max-width: 720px;
-      margin: 28px auto 0;
-    }
-
     & .ceo-major .ceo-content-shell li.py-\[0\.4rem\] {
       padding-block: 4px;
       font-size: 16px;
@@ -884,6 +874,39 @@
     & #enroll .self-start { padding: 28px; }
     & #enroll .self-start > p.font-display.leading-none { font-size: 72px; }
     & > section:last-child dl > div { padding-block: 24px; }
+  }
+}
+
+/* One shared composition for the experience section; preserve smaller-screen order. */
+@media (min-width: 1200px) {
+  .ceo-editorial > .ceo-experience > .ceo-content-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-block: 40px 52px;
+
+    & > h2 {
+      order: 0;
+      max-width: none;
+      text-align: left;
+      & > span { display: block; }
+    }
+    & > p.type-body {
+      order: 1;
+      max-width: 720px;
+      margin: 28px 0 0;
+      text-align: left;
+    }
+    & > .grid {
+      order: 2;
+      width: 100%;
+      max-width: 640px;
+      margin: 36px auto 0;
+      gap: 36px;
+      & figcaption { margin-top: 16px; }
+    }
   }
 }
 

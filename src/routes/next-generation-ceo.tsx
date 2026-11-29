@@ -566,9 +566,9 @@ function CeoPage() {
       </section>
 
       {/* EXPERIENCE BEHIND THE PROGRAM */}
-      <section className="ceo-supporting section-cream border-t border-ink/10">
+      <section className="ceo-experience ceo-supporting section-cream border-t border-ink/10">
         <div className={`${SHELL} py-20 lg:py-28`}>
-          <h2 className="type-h2-caps max-w-[20ch] text-ink">The experience behind the program</h2>
+          <h2 className="type-h2-caps max-w-[20ch] text-ink"><span>The experience</span>{" "}<span>behind the program</span></h2>
           <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 items-start gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-8">
             <figure className="min-w-0">
               <div className="aspect-[4/5] w-full overflow-hidden">
