@@ -13,6 +13,7 @@
 - Judged fine, left alone: "Where this fits" (2 lines), "Technology will keep advancing. Humanity has to advance with it." (deliberate stanzas), all `/about-the-founder` chapter headings (2 lines each).
 
 ## Done
+- CEO desktop editorial refinement: reduced heading scale and section padding, compacted lists and curriculum, retained original portraits and payment destinations, separated curriculum label/title and corrected $1,850 installments and footer grammar. Checked 35 headings and accordion interaction at 1168, 1440 and 1920px; mobile section dimensions unchanged at 393px before interaction.
 - Published the current website with Maya's approval. Verified all eight image instances on `/next-generation-ceo` at 1440px and 393px on the published site, including original Shane/Kane portraits, Curves truck, teaching photo, video cover, Brett portrait and both boardroom placements. No files were missing; existing photo references and layouts were preserved.
 - Closing-section enrollment note: simplified to two plain lines of body text — "Enrollment closes Friday, December 11, or sooner when the eight seats fill." (medium weight, 18px desktop, date bold and lime) and "Your assessments start the day you join." (regular weight), 12px apart, aligned with the body paragraphs. The vertical lime line, oversized date and uppercase label were removed. Verified at 1440, 820 and 393.
 - Closing headline: added the final period and verified 32px desktop / 24px mobile statement spacing at 1440px, 1920px and 393px; typography, line breaks and underline unchanged.

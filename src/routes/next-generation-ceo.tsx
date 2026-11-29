@@ -37,6 +37,7 @@ const SHELL = "mx-auto max-w-[1400px] px-5 sm:px-8";
 const PAY_FULL_HREF = "https://buy.stripe.com/fZu4gA8OD8hPbjkfD23F613";
 const PAY_INSTALLMENTS_HREF = "https://buy.stripe.com/eVqeVe6Gvbu11IK2Qg3F612";
 const TALK_TO_SHANE_HREF = "https://calendly.com/thebehumancompany/the-next-generation-ceo";
+export const INSTALLMENT_AMOUNT = 1850;
 
 export function PaymentCtas({
   tone = "ink",
@@ -64,7 +65,7 @@ export function PaymentCtas({
         </a>
         <a href={PAY_INSTALLMENTS_HREF} target="_blank" rel="noopener noreferrer" className={pay}>
           <span>PAY IN 2 INSTALLMENTS</span>
-          <span className={note}>$1,850 × 2 MONTHS</span>
+          <span className={note}>${INSTALLMENT_AMOUNT.toLocaleString("en-US")} × 2 MONTHS</span>
         </a>
       </div>
       {showTalk && (
@@ -300,7 +301,7 @@ const INCLUDED: [string, string][] = [
 
 function CeoPage() {
   return (
-    <main className="bg-background text-foreground">
+    <main className="ceo-editorial bg-background text-foreground">
       {/* HERO — recreated from the approved mockup */}
       <section className="relative isolate overflow-hidden bg-ink">
         <img
@@ -392,7 +393,7 @@ function CeoPage() {
         <div className={`${SHELL} grid gap-10 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16 lg:py-28`}>
           <div className="lg:col-span-2">
             <Label tone="muted">The problem</Label>
-            <h2 className="type-h2-caps mt-4 max-w-none md:!text-[min(4.4vw,4.5rem)]"><span className="block">You’re using AI</span> <span className="mt-4 block">Is your business actually getting better?</span></h2>
+            <h2 className="type-h2-caps mt-4 max-w-none md:!text-[min(4.4vw,4.5rem)] lg:!text-[59px]"><span className="block">You’re using AI</span> <span className="mt-4 block">Is your business actually getting better?</span></h2>
           </div>
           <div>
             <div className="border-t border-ink/15 pt-8">
@@ -714,7 +715,7 @@ function CeoPage() {
               <p className="type-label-caps mt-2 text-cream/55">January and February 2027</p>
             </div>
           </div>
-          <h2 className="type-h1-caps-light mt-8 max-w-none !font-bold !text-[clamp(1.9rem,7.6vw,5.5rem)] !leading-[0.95]"><span className="block whitespace-nowrap">For eight weeks, I’m</span><span className="block whitespace-nowrap">your Chief AI Officer</span></h2>
+          <h2 className="type-h1-caps-light mt-8 max-w-none !font-bold !text-[clamp(1.9rem,7.6vw,5.5rem)] lg:!text-[72px] !leading-[0.95]"><span className="block whitespace-nowrap">For eight weeks, I’m</span><span className="block whitespace-nowrap">your Chief AI Officer</span></h2>
           <span aria-hidden="true" className="mt-5 block h-[2px] w-12 bg-lime" />
           <div className="mt-8">
             <p className="type-label-caps text-lime">Live program begins</p>
@@ -728,7 +729,10 @@ function CeoPage() {
             <P>When you’re stuck, you have someone to ask. When you’re not sure whether a platform, agent, or investment makes sense, you have another operator to think it through with. You don’t need to become a programmer. You need to become the CEO who knows what to build, what to buy, what to question and how to lead it.</P>
           </div>
 
-          <h3 className="mt-12 font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-normal normal-case leading-[1.15] tracking-[-0.005em] text-foreground"><span className="lg:hidden">The Curriculum</span><span className="hidden lg:inline">The Eight-Week CEO Curriculum</span></h3>
+          <div className="mt-12">
+            <p className="type-label-caps hidden text-lime lg:block">The Curriculum</p>
+            <h3 className="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-normal normal-case leading-[1.15] tracking-[-0.005em] text-foreground lg:mt-3"><span className="lg:hidden">The Curriculum</span><span className="hidden lg:inline">The Eight-Week CEO Curriculum</span></h3>
+          </div>
           <span aria-hidden="true" className="mt-3 block h-[2px] w-12 bg-lime" />
           <div className="mt-8 border-t border-border">
             {WEEKS.map(([t, b, adv], i) => (
@@ -885,7 +889,7 @@ function CeoPage() {
               <p className="font-display text-4xl font-bold text-foreground/50 line-through decoration-2">$45,000</p>
               <p className="type-label-caps mt-8 text-lime">Your founding investment</p>
               <p className="font-display text-[clamp(4rem,8vw,6rem)] font-bold leading-none text-foreground">$3,500</p>
-              <p className="type-body mt-3 text-foreground/80">paid in full, or two payments of $1,800. Eight seats.</p>
+              <p className="type-body mt-3 text-foreground/80">paid in full, or two payments of ${INSTALLMENT_AMOUNT.toLocaleString("en-US")}. Eight seats.</p>
               <p className="type-body-sm mt-6 text-foreground/70">Reserve your seat now, and we’ll get started with you right away. You can begin your assessments as soon as you join. I care a lot more about you winning than about waiting for a start date.</p>
               <div className="mt-8"><PaymentCtas showTalk={false} /></div>
             </div>

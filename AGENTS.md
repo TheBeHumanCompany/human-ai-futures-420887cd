@@ -21,3 +21,5 @@ This repository has a generated `openwiki/` evidence index. It is optional just-
 The scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki. Do not hand-edit generated OpenWiki pages unless explicitly asked; prefer updating source code/docs and letting OpenWiki regenerate.
 
 <!-- OPENWIKI:END -->
+
+- Scope CEO desktop editorial refinements under `.ceo-editorial` at widths of 1024px and above; this preserves mobile styling and other pages' typography.

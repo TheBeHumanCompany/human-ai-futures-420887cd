@@ -1,13 +1,17 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { PaymentCtas } from "./next-generation-ceo";
+import { INSTALLMENT_AMOUNT, PaymentCtas } from "./next-generation-ceo";
 
 const PAY_FULL_URL = "https://buy.stripe.com/fZu4gA8OD8hPbjkfD23F613";
 const PAY_INSTALLMENTS_URL = "https://buy.stripe.com/eVqeVe6Gvbu11IK2Qg3F612";
 const CALENDLY_URL = "https://calendly.com/thebehumancompany/the-next-generation-ceo";
 
 describe("Next Generation CEO payment calls-to-action", () => {
+  test("each of the two installments costs $1,850", () => {
+    expect(INSTALLMENT_AMOUNT).toBe(1850);
+    expect(INSTALLMENT_AMOUNT * 2).toBe(3700);
+  });
   test("both payment options show their exact prices and open the supplied Stripe checkouts in new tabs", () => {
     const html = renderToStaticMarkup(<PaymentCtas />);
 
