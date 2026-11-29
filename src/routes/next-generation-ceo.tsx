@@ -562,14 +562,14 @@ function CeoPage() {
       <section className="section-cream border-t border-ink/10">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <h2 className="type-h2-caps max-w-[20ch] text-ink">The experience behind the program</h2>
-          <div className="mt-8 grid max-w-3xl grid-cols-2 gap-4 sm:mt-10 sm:gap-6">
-            <figure>
+          <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 items-start gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-8">
+            <figure className="min-w-0">
               <img src={shanePlaid.url} alt="Shane Jeremy James" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
-              <figcaption className="type-label-caps mt-3 text-ink/50">Shane Jeremy James</figcaption>
+              <figcaption className="type-label-caps mt-4 text-ink/50">Shane Jeremy James</figcaption>
             </figure>
-            <figure className="mt-10 sm:mt-16">
+            <figure className="min-w-0">
               <img src={kanePhoto.url} alt="Kane Minkus" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
-              <figcaption className="type-label-caps mt-3 text-ink/50">Kane Minkus</figcaption>
+              <figcaption className="type-label-caps mt-4 text-ink/50">Kane Minkus</figcaption>
             </figure>
           </div>
           <P className="mt-10 text-ink/80 sm:mt-12">Shane has worked closely with Kane Minkus, co-founder of Industry Rockstar, an AI-focused business mentoring company ranked No. 298 on the 2026 Inc. 5000 list of America’s fastest-growing private companies. Kane also co-founded MyGentic, an AI platform built to help companies put their knowledge to work.</P>
