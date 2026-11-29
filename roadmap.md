@@ -1,7 +1,6 @@
 # Roadmap
 
 ## Open
-- Publish the current website with Maya's approval and verify every Next Generation CEO image on the live page.
 - New episode summary wording for Anya & Niki — the page already mirrors Sanity word for word; waiting on Maya's new text (or the field she wrote it in).
 - Studio redeploy: Maya runs `npm run deploy` in `studio/` so the new `companyName`, `books` and `customLinks` fields appear in the hosted episode editor.
 
@@ -14,6 +13,7 @@
 - Judged fine, left alone: "Where this fits" (2 lines), "Technology will keep advancing. Humanity has to advance with it." (deliberate stanzas), all `/about-the-founder` chapter headings (2 lines each).
 
 ## Done
+- Published the current website with Maya's approval. Verified all eight image instances on `/next-generation-ceo` at 1440px and 393px on the published site, including original Shane/Kane portraits, Curves truck, teaching photo, video cover, Brett portrait and both boardroom placements. No files were missing; existing photo references and layouts were preserved.
 - Closing-section enrollment note: simplified to two plain lines of body text — "Enrollment closes Friday, December 11, or sooner when the eight seats fill." (medium weight, 18px desktop, date bold and lime) and "Your assessments start the day you join." (regular weight), 12px apart, aligned with the body paragraphs. The vertical lime line, oversized date and uppercase label were removed. Verified at 1440, 820 and 393.
 - Closing headline: added the final period and verified 32px desktop / 24px mobile statement spacing at 1440px, 1920px and 393px; typography, line breaks and underline unchanged.
 - Episode 78 (Poet Comeau): her Instagram link — already in the Guest Instagram field, pointing at the company account — is labelled "Lake City Cider on Instagram". Account-level names (`GuestProfile.linkNames`) let one page name two brands without relabelling Darty Brewing's links.
