@@ -2,7 +2,6 @@ import { OperatingSystem } from "@/components/ceo/operating-system";
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
 
-import { BOOKING_URL_15MIN } from "@/lib/booking";
 import boardroom from "@/assets/ceo-boardroom.jpg";
 import brettPhoto from "@/assets/brett-christoffel.png";
 import curvesTruck from "@/assets/shane-curves-truck.jpg.asset.json";
@@ -34,68 +33,50 @@ export const Route = createFileRoute("/next-generation-ceo")({
 });
 
 const SHELL = "mx-auto max-w-[1400px] px-5 sm:px-8";
-/** Checkout link not supplied yet — seats route to the enrollment section. */
-const RESERVE_HREF = "#enroll";
-
-/** Payment links not supplied yet — add the checkout URLs here when ready. */
-const PAY_FULL_HREF = RESERVE_HREF;
-const PAY_INSTALLMENTS_HREF = RESERVE_HREF;
+const PAY_FULL_HREF = "https://buy.stripe.com/fZu4gA8OD8hPbjkfD23F613";
+const PAY_INSTALLMENTS_HREF = "https://buy.stripe.com/eVqeVe6Gvbu11IK2Qg3F612";
 const TALK_TO_SHANE_HREF = "https://calendly.com/thebehumancompany/the-next-generation-ceo";
 
-function HeroCtas() {
+export function PaymentCtas({
+  tone = "ink",
+  showTalk = true,
+  centered = false,
+}: {
+  tone?: "ink" | "cream";
+  showTalk?: boolean;
+  centered?: boolean;
+}) {
   const pay =
-    "flex w-full items-center justify-center rounded-[10px] bg-lime px-7 py-4 text-sm font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-lime/85";
-  const note = "type-label-caps mt-2 block text-center text-cream/70";
-  return (
-    <div className="w-full max-w-[560px]">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <a href={PAY_FULL_HREF} className={pay}>Pay in full</a>
-          <span className={note}>$3,500</span>
-        </div>
-        <div>
-          <a href={PAY_INSTALLMENTS_HREF} className={pay}>Pay in 2 installments</a>
-          <span className={note}>$1,850 × 2 months</span>
-        </div>
-      </div>
-      <div className="mt-5 flex justify-center">
-        <a
-          href={TALK_TO_SHANE_HREF}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex w-full items-center justify-center rounded-[10px] border border-cream bg-transparent px-7 py-4 text-sm font-bold uppercase tracking-[0.08em] text-cream transition-colors hover:bg-cream hover:text-ink sm:w-auto sm:min-w-[272px]"
-        >
-          Talk to Shane first
-        </a>
-      </div>
-    </div>
-  );
-}
-
-function Ctas({ tone = "ink", reserveOnly = false }: { tone?: "ink" | "cream"; reserveOnly?: boolean }) {
+    "flex h-full min-h-[78px] w-full flex-col items-center justify-center rounded-[10px] bg-lime px-4 py-3 text-center text-sm font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-lime/85 sm:px-5";
+  const note = "mt-1 block text-[12px] font-semibold uppercase leading-4 tracking-[0.08em] text-ink/75";
   const outline =
     tone === "ink"
-      ? "border-foreground text-foreground hover:bg-foreground hover:text-background"
+      ? "border-cream text-cream hover:bg-cream hover:text-ink"
       : "border-ink text-ink hover:bg-ink hover:text-cream";
+
   return (
-    <div className={reserveOnly ? "" : "flex flex-col gap-3 sm:flex-row sm:gap-4"}>
-      <a
-        href={RESERVE_HREF}
-        className={`inline-flex items-center justify-center rounded-[10px] bg-lime px-7 py-4 text-sm font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-lime/85 ${
-          reserveOnly ? "w-full whitespace-nowrap" : ""
-        }`}
-      >
-        Reserve your seat
-      </a>
-      {!reserveOnly && (
-        <a
-          href={BOOKING_URL_15MIN}
-          target="_blank"
-          rel="noreferrer"
-          className={`inline-flex items-center justify-center rounded-[10px] border-2 px-7 py-4 text-sm font-bold uppercase tracking-[0.08em] transition-colors ${outline}`}
-        >
-          Talk to Shane first
+    <div className="w-full max-w-[560px]">
+      <div className="grid items-stretch gap-4 sm:grid-cols-2">
+        <a href={PAY_FULL_HREF} target="_blank" rel="noopener noreferrer" className={pay}>
+          <span>PAY IN FULL</span>
+          <span className={note}>$3,500</span>
         </a>
+        <a href={PAY_INSTALLMENTS_HREF} target="_blank" rel="noopener noreferrer" className={pay}>
+          <span>PAY IN 2 INSTALLMENTS</span>
+          <span className={note}>$1,850 × 2 MONTHS</span>
+        </a>
+      </div>
+      {showTalk && (
+        <div className={`mt-5 flex ${centered ? "justify-center" : "justify-start"}`}>
+          <a
+            href={TALK_TO_SHANE_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex w-full items-center justify-center rounded-[10px] border bg-transparent px-7 py-4 text-sm font-bold uppercase tracking-[0.08em] transition-colors sm:w-auto sm:min-w-[272px] ${outline}`}
+          >
+            TALK TO SHANE FIRST
+          </a>
+        </div>
       )}
     </div>
   );
@@ -338,7 +319,7 @@ function CeoPage() {
             A private founding program for 8 CEOs
           </p>
           <div className="mt-10">
-            <HeroCtas />
+            <PaymentCtas centered />
           </div>
         </div>
         <div className="border-t border-cream/15 bg-ink/80 backdrop-blur-sm">
@@ -377,7 +358,7 @@ function CeoPage() {
             <P>
               Only eight seats, and only one company per industry. Enrollment closes Friday, December 11, and your assessments start the day you join.
             </P>
-            <Ctas tone="cream" />
+            <PaymentCtas tone="cream" />
           </div>
         </div>
       </section>
@@ -901,7 +882,7 @@ function CeoPage() {
               <p className="font-display text-[clamp(4rem,8vw,6rem)] font-bold leading-none text-foreground">$3,500</p>
               <p className="type-body mt-3 text-foreground/80">paid in full, or two payments of $1,800. Eight seats.</p>
               <p className="type-body-sm mt-6 text-foreground/70">Reserve your seat now, and we’ll get started with you right away. You can begin your assessments as soon as you join. I care a lot more about you winning than about waiting for a start date.</p>
-              <div className="mt-8"><Ctas reserveOnly /></div>
+              <div className="mt-8"><PaymentCtas showTalk={false} /></div>
             </div>
           </div>
         </div>
@@ -966,7 +947,7 @@ function CeoPage() {
               </div>
             ))}
           </dl>
-          <div className="mt-10 lg:mt-12"><Ctas /></div>
+          <div className="mt-10 lg:mt-12"><PaymentCtas /></div>
         </div>
       </section>
     </main>
