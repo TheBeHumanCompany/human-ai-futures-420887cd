@@ -39,6 +39,12 @@ const PAY_INSTALLMENTS_HREF = "https://buy.stripe.com/eVqeVe6Gvbu11IK2Qg3F612";
 const TALK_TO_SHANE_HREF = "https://calendly.com/thebehumancompany/the-next-generation-ceo";
 export const INSTALLMENT_AMOUNT = 1850;
 
+// The custom-domain proxy does not serve /__l5e; keep original asset pointers
+// and resolve them through the public deployment that serves their binaries.
+function publicPhotoUrl(asset: { url: string }) {
+  return new URL(asset.url, "https://intentional-humanity-ai.lovable.app").href;
+}
+
 export function PaymentCtas({
   tone = "ink",
   showTalk = true,
@@ -207,7 +213,7 @@ function VideoSection() {
           className="absolute inset-0 grid place-items-center overflow-hidden bg-ink px-6 text-center"
         >
           <img
-            src={shaneVideoCover.url}
+            src={publicPhotoUrl(shaneVideoCover)}
             alt=""
             aria-hidden="true"
             loading="lazy"
@@ -481,11 +487,11 @@ function CeoPage() {
             </div>
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               <figure>
-                <img src={curvesTruck.url} alt="Shane with colleagues in front of a Curves franchise truck" loading="lazy" className="aspect-square w-full object-cover" />
+                <img src={publicPhotoUrl(curvesTruck)} alt="Shane with colleagues in front of a Curves franchise truck" loading="lazy" className="aspect-square w-full object-cover" />
                 <figcaption className="type-label-caps mt-3 text-ink/50">The Curves years</figcaption>
               </figure>
               <figure>
-                <img src={shaneTeaching.url} alt="Shane teaching a room of business owners" loading="lazy" className="aspect-square w-full object-cover" />
+                <img src={publicPhotoUrl(shaneTeaching)} alt="Shane teaching a room of business owners" loading="lazy" className="aspect-square w-full object-cover" />
                 <figcaption className="type-label-caps mt-3 text-ink/50">Teaching business owners</figcaption>
               </figure>
             </div>
@@ -566,13 +572,13 @@ function CeoPage() {
           <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 items-start gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-8">
             <figure className="min-w-0">
               <div className="aspect-[4/5] w-full overflow-hidden">
-                <img src={shanePlaid.url} alt="Shane Jeremy James" loading="lazy" className="block h-full w-full object-cover object-top" />
+                <img src={publicPhotoUrl(shanePlaid)} alt="Shane Jeremy James" loading="lazy" className="block h-full w-full object-cover object-top" />
               </div>
               <figcaption className="type-label-caps mt-4 text-ink/50">Shane Jeremy James</figcaption>
             </figure>
             <figure className="min-w-0">
               <div className="aspect-[4/5] w-full overflow-hidden">
-                <img src={kanePhoto.url} alt="Kane Minkus" loading="lazy" className="block h-full w-full object-cover object-top" />
+                <img src={publicPhotoUrl(kanePhoto)} alt="Kane Minkus" loading="lazy" className="block h-full w-full object-cover object-top" />
               </div>
               <figcaption className="type-label-caps mt-4 text-ink/50">Kane Minkus</figcaption>
             </figure>

@@ -23,3 +23,4 @@ The scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki. Do
 <!-- OPENWIKI:END -->
 
 - Scope CEO desktop editorial refinements under `.ceo-editorial` at widths of 1024px and above; this preserves mobile styling and other pages' typography.
+- Resolve CEO asset-pointer photos through the public Lovable deployment origin because the custom domain does not proxy `/__l5e/assets-v1/` paths.

@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Open
+- Publish corrected CEO photo URLs and verify all images on `thebehumancompany.ca/next-generation-ceo`; original files exist, but custom-domain `/__l5e/` requests return 404.
 - New episode summary wording for Anya & Niki — the page already mirrors Sanity word for word; waiting on Maya's new text (or the field she wrote it in).
 - Studio redeploy: Maya runs `npm run deploy` in `studio/` so the new `companyName`, `books` and `customLinks` fields appear in the hosted episode editor.
 
