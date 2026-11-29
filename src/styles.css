@@ -797,6 +797,107 @@
   }
 }
 
+/* Calmer large-desktop hierarchy. The existing layout below 1200px is untouched. */
+@media (min-width: 1200px) {
+  .ceo-editorial {
+    & > section:not(:first-child) > .ceo-content-shell {
+      & .type-body, & .type-body-lg { font-size: 17px; line-height: 1.6; }
+      & p.type-body, & p.type-body-lg { max-width: 720px; }
+      & .type-label-caps { font-size: 14px; }
+      & .type-h3-caps, & .type-h3-caps-light { font-size: 26px !important; line-height: 1.15; }
+      & .space-y-6 > :not(:last-child) { margin-block-end: 16px; }
+      & .lg\:gap-16 { gap: 36px; }
+      & .mt-16, & .mt-14, & .lg\:mt-14 { margin-top: 32px; }
+      & .mt-12, & .lg\:mt-12 { margin-top: 28px; }
+      & .mt-10 { margin-top: 24px; }
+      & li.py-4, & li.py-5 { padding-block: 10px; }
+      & li.py-7 { padding-block: 16px; }
+      & summary.py-6 { padding-block: 14px; }
+      & summary .font-display { font-size: 22px; }
+      & details > .pb-8 { padding-bottom: 18px; }
+    }
+
+    & > .ceo-major:not(:first-child) > .ceo-content-shell {
+      padding-block: 72px;
+      & h2.type-h2-caps, & h2.type-h2-caps-light,
+      & h2.type-h1-condensed { font-size: 56px !important; max-width: 24ch; }
+      & h2.type-h1-caps, & h2.type-h1-caps-light {
+        font-size: 64px !important;
+        max-width: 24ch;
+        line-height: 1.06 !important;
+      }
+      & h2.type-hero-caps-light { font-size: 80px !important; max-width: 14ch; }
+    }
+
+    & > .ceo-supporting > .ceo-content-shell {
+      padding-block: 52px;
+      & h2 { max-width: 28ch; }
+      & h2.type-h2-caps, & h2.type-h2-caps-light,
+      & h2.type-h1-caps-light, & h2.type-h1-condensed {
+        font-size: 38px !important;
+        line-height: 1.12 !important;
+      }
+      & h2.font-display:not(.type-h2-caps):not(.type-h2-caps-light):not(.type-h1-caps-light):not(.type-h1-condensed) {
+        font-size: 32px;
+        line-height: 1.2;
+      }
+      & .font-display.lg\:\!text-\[96px\] { font-size: 72px !important; }
+      & .border-l-2 > p:not(.type-body) { font-size: 22px; line-height: 1.4; }
+    }
+
+    & > .ceo-supporting:has(.grid.lg\:grid-cols-3) > .ceo-content-shell:last-child {
+      padding-top: 0;
+      & .grid.lg\:grid-cols-3 { gap: 16px; }
+      & .grid.lg\:grid-cols-3 > div > .px-6 { padding-inline: 18px; }
+      & .grid.lg\:grid-cols-3 h3 { font-size: 26px; line-height: 1.12; }
+    }
+
+    & .ceo-video { max-width: 960px; margin-inline: auto; }
+    & .ceo-content-shell > div:has(> .ceo-video) { margin-block: 36px 8px; }
+
+    & .ceo-supporting .grid:has(> figure > div.aspect-\[4\/5\]) {
+      max-width: 640px;
+      gap: 28px;
+      margin-top: 28px;
+    }
+    & .ceo-supporting .grid:has(> figure > div.aspect-\[4\/5\]) + p {
+      max-width: 720px;
+      margin: 28px auto 0;
+    }
+
+    & .ceo-major .ceo-content-shell li.py-\[0\.4rem\] {
+      padding-block: 4px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    & .ceo-blueprint-steps > li { padding-block: 18px; }
+    & .ceo-blueprint-assessment-grid summary { min-height: 50px; }
+    & .ceo-major .grid.md\:grid-cols-3 > div > h3 { min-height: 60px; }
+
+    & > section:not(:first-child) .ceo-payment-group {
+      max-width: 500px;
+      & a.bg-lime { min-height: 58px; padding: 8px 10px; font-size: 12px; }
+      & a.bg-lime > span:last-child { font-size: 11px; }
+      & a.bg-transparent { min-height: 44px; padding-block: 10px; }
+      & > .mt-5 { margin-top: 14px; }
+    }
+    & #enroll .self-start { padding: 28px; }
+    & #enroll .self-start > p.font-display.leading-none { font-size: 72px; }
+    & > section:last-child dl > div { padding-block: 24px; }
+  }
+}
+
+/* Important type utilities already on these headings live in Tailwind layers.
+   Base-layer important overrides outrank them only at the new desktop boundary. */
+@layer base {
+  @media (min-width: 1200px) {
+    .ceo-editorial > .ceo-supporting h2.type-h2-caps { font-size: 38px !important; }
+    .ceo-editorial > .ceo-supporting .font-display.lg\:\!text-\[96px\] { font-size: 72px !important; }
+    .ceo-editorial > .ceo-major h2.type-h1-caps-light { font-size: 64px !important; line-height: 1.06 !important; }
+    .ceo-editorial > .ceo-major h3.type-h3-caps-light { font-size: 26px !important; }
+  }
+}
+
 @media print {
   *,
   *::before,

@@ -23,6 +23,7 @@ The scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki. Do
 <!-- OPENWIKI:END -->
 
 - Scope CEO desktop editorial refinements under `.ceo-editorial` at widths of 1024px and above; this preserves mobile styling and other pages' typography.
+- Apply the CEO major/supporting section hierarchy and compact video/CTA treatments only at 1200px and above to preserve the existing smaller-desktop layout.
 - Use the shared CEO content shell for the centered desktop grid; keep section backgrounds full-bleed and typography alignment independent of container alignment.
 - Keep Blueprint assessment composition in its own desktop-only styling scope so deliverables and smaller-screen layouts remain independent.
 - Resolve CEO asset-pointer photos through the public Lovable deployment origin because the custom domain does not proxy `/__l5e/assets-v1/` paths.

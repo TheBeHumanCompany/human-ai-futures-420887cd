@@ -63,7 +63,7 @@ export function PaymentCtas({
       : "border-ink text-ink hover:bg-ink hover:text-cream";
 
   return (
-    <div className="w-full max-w-[560px]">
+    <div className="ceo-payment-group w-full max-w-[560px]">
       <div className="grid items-stretch gap-4 sm:grid-cols-2">
         <a href={PAY_FULL_HREF} target="_blank" rel="noopener noreferrer" className={pay}>
           <span>PAY IN FULL</span>
@@ -195,7 +195,7 @@ function VideoSection() {
   const [playing, setPlaying] = React.useState(false);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-ink">
+    <div className="ceo-video relative aspect-video w-full overflow-hidden rounded-sm bg-ink">
       {playing ? (
         <iframe
           src={VIDEO_EMBED_URL}
@@ -309,7 +309,7 @@ function CeoPage() {
   return (
     <main className="ceo-editorial bg-background text-foreground">
       {/* HERO — recreated from the approved mockup */}
-      <section className="relative isolate overflow-hidden bg-ink">
+      <section className="ceo-major relative isolate overflow-hidden bg-ink">
         <img
           src={boardroom}
           alt=""
@@ -350,7 +350,7 @@ function CeoPage() {
       </section>
 
       {/* INTRO */}
-      <section className="section-cream">
+      <section className="ceo-supporting section-cream">
         <div className={`${SHELL} py-16 lg:py-20`}>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
           <div>
@@ -379,7 +379,7 @@ function CeoPage() {
       </section>
 
       {/* FAMILIAR */}
-      <section className="section-ink">
+      <section className="ceo-supporting section-ink">
         <div className={`${SHELL} grid gap-10 py-20 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16 lg:py-28`}>
           <div>
             <Label>The signs</Label>
@@ -395,7 +395,7 @@ function CeoPage() {
       </section>
 
       {/* THE TRAP */}
-      <section className="section-cream">
+      <section className="ceo-supporting section-cream">
         <div className={`${SHELL} grid gap-10 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16 lg:py-28`}>
           <div className="lg:col-span-2">
             <Label tone="muted">The problem</Label>
@@ -438,7 +438,7 @@ function CeoPage() {
       </section>
 
       {/* FASTEST WINS */}
-      <section className="section-ink grain">
+      <section className="ceo-supporting section-ink grain">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <Label>The shift</Label>
           <h2 className="type-h1-caps-light mt-4 max-w-[18ch]">The fastest company in your market wins, not the biggest</h2>
@@ -474,7 +474,7 @@ function CeoPage() {
       </section>
 
       {/* OPERATOR */}
-      <section className="section-cream">
+      <section className="ceo-major section-cream">
         <div className={`${SHELL} grid gap-12 py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-28`}>
           <div className="lg:col-span-2">
             <Label tone="muted">Your Chief AI Officer</Label>
@@ -506,7 +506,7 @@ function CeoPage() {
       </section>
 
       {/* BUILDING IT OURSELVES */}
-      <section className="section-ink">
+      <section className="ceo-supporting section-ink">
         <div className={`${SHELL} grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-28`}>
           <div>
             <Label>Proof in our own house</Label>
@@ -533,7 +533,7 @@ function CeoPage() {
       </section>
 
       {/* CASE STUDY */}
-      <section className="section-cream">
+      <section className="ceo-supporting section-cream">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,36fr)_minmax(0,62fr)] lg:gap-16">
             <div>
@@ -566,7 +566,7 @@ function CeoPage() {
       </section>
 
       {/* EXPERIENCE BEHIND THE PROGRAM */}
-      <section className="section-cream border-t border-ink/10">
+      <section className="ceo-supporting section-cream border-t border-ink/10">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <h2 className="type-h2-caps max-w-[20ch] text-ink">The experience behind the program</h2>
           <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 items-start gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-8">
@@ -588,7 +588,7 @@ function CeoPage() {
       </section>
 
       {/* INTRODUCING */}
-      <section className="section-ink grain">
+      <section className="ceo-major section-ink grain">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <Label>Introducing</Label>
           <h2 className="type-hero-caps-light mt-4 max-w-[14ch]">
@@ -606,7 +606,7 @@ function CeoPage() {
       </section>
 
       {/* PROGRAM OVERVIEW */}
-      <section className="section-ink relative z-10 -mt-8 lg:mt-0">
+      <section className="ceo-supporting section-ink relative z-10 -mt-8 lg:mt-0">
         <div className={`${SHELL} pt-0 pb-16 lg:py-24`}>
           <h2 className="font-sans text-[24px] font-semibold normal-case leading-tight tracking-normal text-foreground md:text-[28px]">Two phases. One transformation.</h2>
           <span aria-hidden="true" className="mt-3 block h-[2px] w-12 bg-lime" />
@@ -635,7 +635,7 @@ function CeoPage() {
       </section>
 
       {/* PHASE 1 */}
-      <section className="section-cream">
+      <section className="ceo-major section-cream">
         <div className={`${SHELL} pt-20 pb-14 lg:pt-28 lg:pb-20`}>
           <div className="ceo-blueprint-assessments">
           <div className="flex items-end gap-5 sm:gap-8">
@@ -714,7 +714,7 @@ function CeoPage() {
       </section>
 
       {/* PHASE 2 */}
-      <section className="section-ink">
+      <section className="ceo-major section-ink">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <div className="flex items-end gap-5 sm:gap-8">
             <p aria-hidden="true" className="font-display text-[clamp(4rem,9vw,7rem)] font-bold leading-[0.8] text-lime">02</p>
@@ -763,7 +763,7 @@ function CeoPage() {
       </section>
 
       {/* LIVE CALLS */}
-      <section className="section-cream">
+      <section className="ceo-supporting section-cream">
         <div className={`${SHELL} grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-28`}>
           <div>
             <h2 className="type-h2-caps max-w-[18ch]">Three live calls every week, and a direct line to me</h2>
@@ -805,7 +805,7 @@ function CeoPage() {
       </section>
 
       {/* MARKETING */}
-      <section className="section-ink grain">
+      <section className="ceo-supporting section-ink grain">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <p className="font-display text-[clamp(1.125rem,2vw,1.5rem)] font-bold uppercase leading-tight tracking-[0.04em] text-lime">Included: eight weeks of marketing and content</p>
           <span aria-hidden="true" className="mt-3 block h-[2px] w-12 bg-lime" />
@@ -831,7 +831,7 @@ function CeoPage() {
       </section>
 
       {/* PEERS */}
-      <section className="section-cream">
+      <section className="ceo-supporting section-cream">
         <div className={`${SHELL} grid gap-8 py-20 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16 lg:py-24`}>
           <h2 className="type-h1-condensed max-w-[16ch]">Seven other CEOs in your corner</h2>
           <P className="text-ink/80">Running a company can be lonely. People depend on you, and the hardest calls still land on your shoulders. In this program, you’ll be in the room with seven other CEOs going through the same change, bringing real problems, hearing how others are handling them and sharing what’s working. Some of the most valuable conversations will happen between the CEOs themselves.</P>
@@ -839,7 +839,7 @@ function CeoPage() {
       </section>
 
       {/* VALUE */}
-      <section className="section-ink">
+      <section className="ceo-major section-ink">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <h2 className="type-h1-condensed max-w-[16ch] lg:max-w-none">WHAT IS THIS WORTH TO YOU?</h2>
           <P className="mt-6 text-foreground/80">Let’s talk about the return, because that’s what a CEO should be asking.</P>
@@ -862,7 +862,7 @@ function CeoPage() {
       </section>
 
       {/* WHY 3500 */}
-      <section className="section-cream">
+      <section className="ceo-supporting section-cream">
         <div className={`${SHELL} grid gap-12 py-20 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16 lg:py-28`}>
           <h2 className="type-h2-caps">Why $3,500, and why only eight</h2>
           <div className="space-y-6 text-ink/80">
@@ -876,7 +876,7 @@ function CeoPage() {
       </section>
 
       {/* ENROLL */}
-      <section id="enroll" className="section-ink grain scroll-mt-20">
+      <section id="enroll" className="ceo-supporting section-ink grain scroll-mt-20">
         <div className={`${SHELL} py-20 lg:py-28`}>
           <Label>Enrollment closes Friday, December 11</Label>
           <P className="mt-4 text-foreground/80">Or sooner, the moment all eight seats are filled. Your personal assessments start the day you join, and the live group sessions begin Monday, January 4. Seats are confirmed in the order they’re reserved, and only one company per industry gets in.</P>
@@ -906,7 +906,7 @@ function CeoPage() {
       </section>
 
       {/* WHERE THIS FITS */}
-      <section className="section-cream">
+      <section className="ceo-supporting section-cream">
         <div className={`${SHELL} grid gap-8 py-20 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16 lg:py-24`}>
           <h2 className="type-h2-caps">Where this fits</h2>
           <div className="space-y-6">
@@ -924,7 +924,7 @@ function CeoPage() {
       </section>
 
       {/* CLOSING */}
-      <section className="relative isolate overflow-hidden bg-ink">
+      <section className="ceo-major relative isolate overflow-hidden bg-ink">
         <img src={boardroom} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-45" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/35 lg:to-ink/20" />
         <div className={`${SHELL} py-24 lg:py-32`}>
