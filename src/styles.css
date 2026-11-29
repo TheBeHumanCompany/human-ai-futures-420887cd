@@ -749,6 +749,45 @@
     & a.bg-lime { min-height: 66px; padding-block: 10px; }
     & a.bg-transparent { padding-block: 12px; }
   }
+
+  .ceo-editorial .ceo-blueprint-assessments {
+    max-width: 1240px;
+    margin-inline: auto;
+
+    & > p.type-body { max-width: 760px; }
+
+    & > .ceo-blueprint-steps {
+      margin-top: 32px;
+      border-color: var(--hairline-dark);
+
+      & > li {
+        display: block;
+        padding-block: 22px;
+        border-color: var(--hairline-dark);
+
+        & > p { padding-top: 0; }
+        & > div { margin-top: 8px; }
+        & > div > p { max-width: 760px; margin-top: 10px; }
+      }
+    }
+
+    & .ceo-blueprint-assessment-grid {
+      gap: 0;
+      margin-top: 20px;
+
+      & > div {
+        min-width: 0;
+        padding: 16px 20px 4px;
+        border-top-width: 1px;
+        border-color: var(--hairline-dark);
+      }
+
+      & summary {
+        min-height: 52px;
+        gap: 12px;
+      }
+    }
+  }
 }
 
 @media print {

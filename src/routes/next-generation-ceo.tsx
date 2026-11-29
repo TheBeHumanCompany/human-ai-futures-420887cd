@@ -637,6 +637,7 @@ function CeoPage() {
       {/* PHASE 1 */}
       <section className="section-cream">
         <div className={`${SHELL} pt-20 pb-14 lg:pt-28 lg:pb-20`}>
+          <div className="ceo-blueprint-assessments">
           <div className="flex items-end gap-5 sm:gap-8">
             <p aria-hidden="true" className="font-display text-[clamp(4rem,9vw,7rem)] font-bold leading-[0.8] text-ink">01</p>
             <div>
@@ -649,7 +650,7 @@ function CeoPage() {
           <p className="type-h4-caps mt-5 text-ink">Three assessments. Four consulting steps. One clear plan.</p>
           <P className="mt-6 max-w-4xl text-ink/80">From day one, you get four private Zoom calls with me. The first three are your assessments, where we dig into where your company stands, where it’s losing value and what needs to happen next. On the fourth, we walk through your Key Findings Report and 30/60/90-day roadmap together. We do the heavy lifting in between, so you can focus on the conversations that matter.</P>
 
-          <ol className="mt-12 border-t border-ink/15 lg:mt-14">
+          <ol className="ceo-blueprint-steps mt-12 border-t border-ink/15 lg:mt-14">
             {[["Step 1", "Your three assessments", null] as const, ...STEPS.map(([t, body]) => [t.slice(0, 6), t.slice(8).replace(/\.$/, ""), body] as const)].map(([n, t, body]) => (
               <li key={n} className="grid gap-2 border-b border-ink/15 py-6 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-8 md:py-8">
                 <p className="font-display text-[15px] font-bold uppercase tracking-[0.12em] text-lime-dark md:pt-1.5">{n}</p>
@@ -658,7 +659,7 @@ function CeoPage() {
                   {body ? (
                     <p className="type-body mt-3 max-w-4xl text-ink/80">{body}</p>
                   ) : (
-                    <div className="mt-5 grid gap-6 md:grid-cols-3 md:gap-8">
+                    <div className="ceo-blueprint-assessment-grid mt-5 grid gap-6 md:grid-cols-3 md:gap-8">
                       {[
                       ["CEO assessment.", "How you lead, decide, spend your time and use AI. What still depends on you, and where better systems would make you more effective. We also want to hear your vision for the business, what’s weighing on you and what you’ve wanted to do but haven’t had the resources for."],
                       ["Company assessment.", "Ten areas of your business: your business model, revenue engine, customer journey, team structure, technology, critical workflows, information flow, decision bottlenecks, growth constraints and risk exposure. We also look at what the work feels like for your team, because a better company should be a better place to work too."],
@@ -681,6 +682,7 @@ function CeoPage() {
               </li>
             ))}
           </ol>
+          </div>
 
           <div className="mt-12 bg-ink p-6 text-cream sm:p-12 lg:mt-14">
             <p className="type-label-caps text-lime">What you walk away with</p>
