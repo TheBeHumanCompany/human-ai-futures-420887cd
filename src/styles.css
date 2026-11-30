@@ -1036,13 +1036,15 @@
     grid-template-areas: "head head" "left right" "ctas ctas";
     column-gap: 56px;
     row-gap: 0;
+    max-width: 1200px;
+    margin-inline: auto;
     align-items: start;
-    & > .ceo-intro-head { grid-area: head; margin-bottom: 40px; }
+    & > .ceo-intro-head { grid-area: head; margin-bottom: 4px; }
     & > .ceo-intro-head > h2 { max-width: 30ch; }
     & > .ceo-intro-body { display: contents; }
-    & .ceo-intro-left { grid-area: left; margin-top: 0; max-width: 640px; }
+    & .ceo-intro-left { grid-area: left; margin-top: 0; max-width: 540px; }
     & .ceo-intro-right { grid-area: right; margin-top: 0; max-width: 640px; }
-    & .ceo-intro-ctas { grid-area: ctas; margin-top: 40px; display: flex; justify-content: center; }
+    & .ceo-intro-ctas { grid-area: ctas; margin-top: -8px; display: flex; justify-content: center; }
     & .ceo-intro-ctas .ceo-payment-group { margin-inline: auto; width: 100%; }
   }
   .ceo-editorial > .ceo-intro:not(:first-child) .ceo-video { max-width: 960px; }
