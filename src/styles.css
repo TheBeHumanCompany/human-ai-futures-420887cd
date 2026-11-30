@@ -1068,3 +1068,27 @@
   .ceo-editorial > .ceo-intro:not(:first-child) .ceo-video { max-width: 960px; }
   .ceo-editorial > .ceo-intro:not(:first-child) .ceo-content-shell > div:has(> .ceo-video) { margin-block: 52px 0; }
 }
+
+/* Blueprint consulting journey: Step 1 as editorial cards, later steps as lighter blocks (1200px+ only). */
+@media (min-width: 1200px) {
+  .ceo-editorial > section:not(:first-child) .ceo-blueprint-assessments > ol.ceo-blueprint-steps {
+    border-top: 0;
+    & > li { border-bottom: 0; padding-block: 0; gap: 10px; display: block; }
+    & > li + li { margin-top: 32px; padding-top: 32px; border-top: 1px solid color-mix(in oklab, var(--color-ink) 9%, transparent); }
+    & > li:nth-child(2) { margin-top: 64px; }
+    & > li > p:first-child { padding-top: 0; font-size: 13px; margin-bottom: 8px; }
+    & > li > div > h3 { font-size: 34px; }
+    & > li > div > p.type-body { margin-top: 12px; max-width: 760px; }
+    & .ceo-blueprint-assessment-grid {
+      margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start;
+      & > div {
+        border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+        background: color-mix(in oklab, var(--color-ink) 3%, transparent);
+        border-radius: 0; padding: 26px 26px 24px;
+      }
+      & > div > p:first-child { color: color-mix(in oklab, var(--color-lime) 55%, var(--color-ink)); font-size: 15px; }
+      & summary { min-height: 0; align-items: center; }
+      & summary > span:first-child { font-weight: 700; font-size: 22px; }
+    }
+  }
+}
