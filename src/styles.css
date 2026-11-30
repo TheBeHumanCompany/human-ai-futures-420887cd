@@ -1047,6 +1047,24 @@
     & .ceo-intro-ctas { grid-area: ctas; margin-top: -8px; display: flex; justify-content: center; }
     & .ceo-intro-ctas .ceo-payment-group { margin-inline: auto; width: 100%; }
   }
+  .ceo-editorial > .ceo-intro:not(:first-child) .ceo-intro-grid .ceo-intro-right {
+    background: color-mix(in oklab, var(--color-lime) 12%, transparent);
+    border-left: 3px solid var(--color-lime);
+    padding: 28px 32px 30px;
+    & > .ceo-offer-label { display: block; color: color-mix(in oklab, var(--color-lime) 55%, var(--color-ink)); font-size: 12px; line-height: 1; letter-spacing: 0.14em; margin: 0 0 14px; }
+    & > .ceo-offer-label + p { margin-top: 0; }
+    & > p:not(.ceo-offer-label):not(.type-h4-caps) { color: color-mix(in oklab, var(--color-ink) 78%, transparent); }
+  }
+  .ceo-editorial > .ceo-intro:not(:first-child) .ceo-intro-grid .ceo-intro-ctas {
+    margin-top: 12px;
+    & .ceo-payment-group { gap: 16px; max-width: 880px; }
+    & .ceo-payment-group a { min-height: 78px; padding: 14px 12px; font-size: 13px; letter-spacing: 0.06em; transition: background-color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+    & .ceo-payment-group a.bg-lime { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 14%, transparent), 0 6px 16px -10px color-mix(in oklab, var(--color-ink) 45%, transparent); font-weight: 800; }
+    & .ceo-payment-group a.bg-lime > span:last-child { font-size: 12px; letter-spacing: 0.04em; color: color-mix(in oklab, var(--color-ink) 82%, transparent); }
+    & .ceo-payment-group a.bg-lime:hover { background: color-mix(in oklab, var(--color-lime) 90%, var(--color-ink)); transform: translateY(-1px); }
+    & .ceo-payment-group a.bg-transparent { border-width: 2px; font-weight: 800; }
+    & .ceo-payment-group a.bg-transparent:hover { background: color-mix(in oklab, var(--color-ink) 6%, transparent); color: var(--color-ink); transform: translateY(-1px); }
+  }
   .ceo-editorial > .ceo-intro:not(:first-child) .ceo-video { max-width: 960px; }
-  .ceo-editorial > .ceo-intro:not(:first-child) .ceo-content-shell > div:has(> .ceo-video) { margin-block: 40px 0; }
+  .ceo-editorial > .ceo-intro:not(:first-child) .ceo-content-shell > div:has(> .ceo-video) { margin-block: 52px 0; }
 }
