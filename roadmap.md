@@ -1,7 +1,6 @@
 # Roadmap
 
 ## Open
-- Verify corrected CEO photo URLs on `thebehumancompany.ca/next-generation-ceo` after deployment updates: publication requested twice, but both published addresses still served old relative sources after two extended checks. All original files exist and all eight image instances load in the updated page using the verified public asset origin. Live verification is blocked by the deployment not updating, not by missing photos.
 - New episode summary wording for Anya & Niki — the page already mirrors Sanity word for word; waiting on Maya's new text (or the field she wrote it in).
 - Studio redeploy: Maya runs `npm run deploy` in `studio/` so the new `companyName`, `books` and `customLinks` fields appear in the hosted episode editor.
 
@@ -14,6 +13,8 @@
 - Judged fine, left alone: "Where this fits" (2 lines), "Technology will keep advancing. Humanity has to advance with it." (deliberate stanzas), all `/about-the-founder` chapter headings (2 lines each).
 
 ## Done
+- CEO desktop cleanup at 1200px and above: wider 1520px shared shell, calmer heading scale and section rhythm, centered experience text above equal portraits, quote anchored above its image beside four aligned story blocks, 840px intro video and same-row payment actions. Checked at 1200/1440/1920 and smaller widths 393/822/1199; payment tests and video/accordion flows pass. All eight original images load on the custom-domain live page. Layout refinements not yet published.
+- Verified all eight original CEO image instances on `https://thebehumancompany.ca/next-generation-ceo`; the corrected absolute photo URLs are now live and all photos decode successfully.
 - Experience desktop order reinforced with named grid areas: one-line heading, left-aligned 720px paragraph and centered equal portraits with 28px/36px gaps; smaller-screen layout preserved.
 - Desktop heading wrap correction: full-width two-line operator heading and single-line experience heading at 1200px and above; preserve heading fonts and smaller-screen layouts.
 - All Y’alls desktop composition: quote aligned with stacked changes/results in a centered 1200px grid with 52/42 columns and 6% gap; preserve copy and smaller-screen layout.

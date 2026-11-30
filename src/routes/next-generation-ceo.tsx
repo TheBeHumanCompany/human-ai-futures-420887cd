@@ -67,7 +67,7 @@ export function PaymentCtas({
       <div className="grid items-stretch gap-4 sm:grid-cols-2">
         <a href={PAY_FULL_HREF} target="_blank" rel="noopener noreferrer" className={pay}>
           <span>PAY IN FULL</span>
-          <span className={note}>$3,500</span>
+          <span className={note}><span className="min-[1200px]:hidden">$3,500</span><span className="hidden min-[1200px]:inline">$3500</span></span>
         </a>
         <a href={PAY_INSTALLMENTS_HREF} target="_blank" rel="noopener noreferrer" className={pay}>
           <span>PAY IN 2 INSTALLMENTS</span>
@@ -555,8 +555,6 @@ function CeoPage() {
                   </div>
                 ))}
               </dl>
-              </div>
-              <div className="ceo-case-study-testimonial">
                 <dl className="ceo-case-study-results">
                   <div className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
                     <dt className="type-label-caps pt-1 text-ink">What we changed</dt>
@@ -567,6 +565,8 @@ function CeoPage() {
                     <dd className="type-body text-ink/80">Less operational complexity and a company that moves faster. And All Y’alls recently secured a major Walmart contract, with operations built to handle the growth.</dd>
                   </div>
                 </dl>
+              </div>
+              <div className="ceo-case-study-testimonial">
               <blockquote className="mt-10 border-l-2 border-lime pl-6 sm:ml-6 lg:pl-8">
                 <p className="type-body-lg text-ink">“I’ve worked with Shane for over three years. He’s helped scale our business with marketing and content and helped build our operations, so it was great to have him and his team come in and build a completely new AI operations division. He’s someone I trust completely, and I recently gave him more equity in our company.”</p>
                 <footer className="type-label-caps mt-5 text-ink/60">Brett Christoffel, Founder, All Y’alls Foods</footer>
@@ -851,9 +851,9 @@ function CeoPage() {
       </section>
 
       {/* VALUE */}
-      <section className="ceo-major section-ink">
+      <section className="ceo-value ceo-major section-ink">
         <div className={`${SHELL} py-20 lg:py-28`}>
-          <h2 className="type-h1-condensed max-w-[16ch] lg:max-w-none">WHAT IS THIS WORTH TO YOU?</h2>
+          <h2 className="type-h1-condensed max-w-[16ch] lg:max-w-none"><span className="min-[1200px]:hidden">WHAT IS THIS WORTH TO YOU?</span><span className="hidden min-[1200px]:inline">What is this worth to you?</span></h2>
           <P className="mt-6 text-foreground/80">Let’s talk about the return, because that’s what a CEO should be asking.</P>
           <div className="mt-12 grid gap-10 border-t border-border pt-10 md:grid-cols-3">
             {[

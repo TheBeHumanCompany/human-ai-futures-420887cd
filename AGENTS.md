@@ -27,6 +27,6 @@ The scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki. Do
 - Use the shared CEO content shell for the centered desktop grid; keep section backgrounds full-bleed and typography alignment independent of container alignment.
 - The CEO experience section uses named desktop grid areas in its existing shell for heading, paragraph and portraits; the 1200px boundary preserves smaller-screen paragraph placement.
 - At 1200px and above, keep the operator heading full-width with two nonwrapping spans and the experience heading on one line; this avoids inherited narrow heading limits.
-- Keep the CEO case-study quote aligned with stacked changes/results in a separate centered grid at 1200px and above; smaller screens retain the original story-column order.
+- At 1200px and above, use one CEO case-study grid with the quote above its image on the left and all story/results blocks in one right column; smaller screens retain the original order.
 - Keep Blueprint assessment composition in its own desktop-only styling scope so deliverables and smaller-screen layouts remain independent.
 - Resolve CEO asset-pointer photos through the public Lovable deployment origin because the custom domain does not proxy `/__l5e/assets-v1/` paths.
