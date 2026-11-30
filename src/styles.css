@@ -900,7 +900,7 @@
     & > div:last-child { width: 100%; max-width: none; }
     & > div:last-child > .grid { max-width: 960px; margin-inline: auto; }
   }
-  .ceo-editorial > .ceo-experience > .ceo-content-shell {
+  .ceo-editorial > .ceo-experience:not(:first-child) > .ceo-content-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "heading" "paragraph" "portraits";
@@ -921,7 +921,7 @@
       grid-area: paragraph;
       justify-self: center;
       width: 100%;
-      max-width: 720px;
+      max-width: 800px;
       margin: 28px 0 0;
       text-align: center;
     }
