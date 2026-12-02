@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Open
-- Publish and verify approved SEO fixes on thebehumancompany.ca — Maya approved publication; live verification in progress.
+- Verify approved SEO fixes on thebehumancompany.ca — blocked by its separate Vercel deployment still serving the previous code. Domain status confirms it is not connected to this Lovable project; Lovable publication is complete and fully verified.
 - Google indexing audit — blocked until the connected Search Console account exposes a verified property for thebehumancompany.ca.
 - New episode summary wording for Anya & Niki — the page already mirrors Sanity word for word; waiting on Maya's new text (or the field she wrote it in).
 - Studio redeploy: Maya runs `npm run deploy` in `studio/` so the new `companyName`, `books` and `customLinks` fields appear in the hosted episode editor.
@@ -15,7 +15,7 @@
 - Judged fine, left alone: "Where this fits" (2 lines), "Technology will keep advancing. Humanity has to advance with it." (deliberate stanzas), all `/about-the-founder` chapter headings (2 lines each).
 
 ## Done
-- Approved nonvisual SEO fixes: URL-addressable archive links (12 desktop / 18 mobile pages cover all 106 episodes), summary-based missing-description fallback, matching sized Sanity share photos, leaf public-page canonicals, fresh cursor-paginated sitemap with a five-minute cache and fail-closed validation, public CEO sitemap replacement and related-query resilience. All 106 preview episode pages and all static sitemap destinations verified; 177 regression tests pass, desktop/mobile navigation and canonical updates checked, build OK. No CMS content or existing episode URLs changed; live deployment awaiting approval.
+- Approved nonvisual SEO fixes published to intentional-humanity-ai.lovable.app: all 106 episode responses, metadata, canonicals, rendered guests/dates and structured data verified; all 106 linked across 12 desktop / 18 mobile archive pages; all nine static sitemap destinations verified. Fresh complete cursor-paginated sitemap has a five-minute cache and fail-closed validation, public CEO replacement and authoritative dates. Missing-description fallback, matching share photos and secondary-query resilience are implemented; 66 compressed share photos are below 101 KB, final rendition confirmed published. 177 targeted and 518 available broader tests pass; 2 opt-in live-feed tests skipped and 3 Studio checks unavailable due to missing separate Studio dependencies. No CMS content, episode URLs or visual styling changed. Custom-domain deployment and Google inspection remain explicitly blocked above.
 - CEO desktop cleanup at 1200px and above: wider 1520px shared shell, calmer heading scale and section rhythm, centered experience text above equal portraits, quote anchored above its image beside four aligned story blocks, 840px intro video and same-row payment actions. Checked at 1200/1440/1920 and smaller widths 393/822/1199; payment tests and video/accordion flows pass. All eight original images load on the custom-domain live page. Layout refinements not yet published.
 - Verified all eight original CEO image instances on `https://thebehumancompany.ca/next-generation-ceo`; the corrected absolute photo URLs are now live and all photos decode successfully.
 - Experience desktop order reinforced with named grid areas: one-line heading, left-aligned 720px paragraph and centered equal portraits with 28px/36px gaps; smaller-screen layout preserved.

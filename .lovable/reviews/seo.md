@@ -2,19 +2,25 @@
 
 ## Approved fixes: implementation status
 
-Implemented December 2, 2026 after Maya's approval. **Not yet published; live-site re-verification awaits publishing approval.**
+Implemented December 2, 2026 after Maya's approval and published with her approval. **The updated Lovable-hosted publication is verified. The requested custom domain still serves the previous code from separate Vercel hosting, so final verification on that domain remains incomplete.**
 
 - Archive controls now have real destination links and validated URL page state. Raw HTML across 12 desktop archive pages and 18 six-entry mobile archive pages covers all 106 published episodes.
 - Missing or blank episode excerpts fall back to the existing summary for SEO, Open Graph, Twitter and JSON-LD only. All 106 preview episodes now have unique, populated metadata descriptions and titles.
-- Sanity episode sharing images use the same intended guest-photo/artwork source as the actual hero, in 1200×630 renditions. Bundled portraits without an absolute sized rendition omit explicit image tags rather than sharing a different image. No visible imagery changed or new photos generated.
+- Sanity episode sharing images use the same intended guest-photo/artwork source as the actual hero, in 1200×630 JPEG renditions. All 66 explicitly tagged photos return HTTP 200 and are below 101 KB; the final compressed rendition is confirmed in the Lovable publication. Bundled portraits without an absolute sized rendition omit explicit image tags rather than sharing a different image. No visible imagery changed or new photos generated. Lovable hosting can inject its own screenshot when explicit image tags are omitted; this is distinct from application metadata.
 - Every static sitemap destination now has a self-referencing custom-domain canonical and Open Graph URL. The podcast directory has its own Twitter metadata and PodcastSeries structured data. The stale root screenshot tags were removed.
 - The sitemap reads the public, published Sanity API in stable ID cursor batches with a five-minute HTTP cache. It rejects malformed rows, duplicate slugs and partial failures, escapes XML, and only emits valid document-specific lastmod timestamps. The permanently redirecting Blueprint entry is replaced by its public CEO destination; existing redirects are unchanged.
 - Optional related-episode fetch failures no longer fail the actual episode page. Main-content outage and unknown-slug handling remain intact.
-- **177 targeted regression tests passed.** Preview verification passed for all 106 episode responses, canonicals, unique nonblank metadata, rendered guest/date content and PodcastEpisode data; complete archive discovery and desktop/mobile navigation were verified. All nine static sitemap destinations return HTTP 200 with correct canonicals. Build logs report success.
+- **177 targeted regression tests passed.** A broader available runtime suite passed 518 tests with two opt-in live-feed tests skipped. Three separate Studio checks could not load because Studio dependencies (`sanity` and `@sanity/ui/toast`) are not installed in this sandbox; no Studio code was changed. Preview and Lovable-publication verification passed for all 106 episode responses, canonicals, unique nonblank metadata, rendered guest/date content and PodcastEpisode data; complete archive discovery and desktop/mobile navigation were verified. All nine static sitemap destinations return HTTP 200 with correct canonicals. Build logs report success.
 - No Sanity documents, visible podcast content, existing episode slugs or website styling were altered. Google indexing remains separately blocked on access to a verified Search Console property; the conversation-only account exposed no properties during the audit.
 - Scanner domain-mismatch warnings remain unchanged: replacing the requested custom domain with the Lovable domain is not an appropriate correction.
 
-**Audited December 2, 2026. Primary website: https://thebehumancompany.ca. No website code, design, podcast content, Sanity documents or episode URLs have been changed.**
+### Remaining release and indexing blockers
+
+- Domain status confirms `thebehumancompany.ca` is not connected as a custom domain to this Lovable project. Live responses identify Vercel hosting. A fresh, uncached episode response still has the old empty Chris Jones description; `/podcast?page=2` lacks its new canonical, and the cached sitemap retains the old one-hour cache and Blueprint entry. This is not merely sitemap cache lag: the uncached episode HTML is also the old version. The Vercel site needs the saved code deployed through its existing release process before this domain can pass final verification. No domain/DNS settings have been changed.
+- The new publication at `https://intentional-humanity-ai.lovable.app` has passed full episode and archive coverage checks. Its canonical URLs and sitemap entries intentionally remain on `https://thebehumancompany.ca`; the public domain has not been replaced.
+- Google Search Console exposed no verified properties through the connected account. Google's indexing status, crawl history, selected canonicals and sitemap-processing status therefore remain unknown. Access to the existing verified property is needed; no unsupported claim of full Google indexing is made.
+
+**Original pre-change audit, December 2, 2026. Primary website: https://thebehumancompany.ca. The findings below describe the original live custom-domain version. Implementation and release status are recorded above.**
 
 ## Executive summary
 
