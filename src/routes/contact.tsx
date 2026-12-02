@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -7,6 +8,9 @@ import { FALLBACK, sendContactEnquiry, type ContactResult } from "@/lib/contact"
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      ...pageSocialMeta("/contact", "Contact — The Be Human Company", "Whether you want to work with us, partner with us, or join the conversation — tell us what's on your mind."),
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Contact — The Be Human Company" },
       {
         name: "description",
@@ -20,6 +24,7 @@ export const Route = createFileRoute("/contact")({
           "Whether you want to work with us, partner with us, or join the conversation — tell us what's on your mind.",
       },
     ],
+    links: pageCanonical("/contact"),
   }),
   component: Contact,
 });

@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { EpisodeListItem } from "@/lib/podcast/episode";
@@ -46,6 +47,9 @@ export const Route = createFileRoute("/")({
 
   head: () => ({
     meta: [
+      ...pageSocialMeta("/", "The Be Human Company — The Future Is Human.", "Human readiness, governance, agents and leadership. We help organizations get ready for artificial intelligence without losing what makes them human."),
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "The Be Human Company — The Future Is Human." },
       {
         name: "description",
@@ -59,6 +63,7 @@ export const Route = createFileRoute("/")({
           "Human readiness, governance, agents and leadership. We help organizations get ready for artificial intelligence without losing what makes them human.",
       },
     ],
+    links: pageCanonical("/"),
   }),
   component: Home,
 });

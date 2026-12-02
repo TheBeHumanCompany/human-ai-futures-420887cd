@@ -17,6 +17,7 @@ import { fetchEpisodeBySlug, fetchRelatedCandidates } from "@/lib/podcast/querie
 import { selectRelatedEpisodes } from "@/lib/podcast/related";
 import { buildEpisodeJsonLd, buildEpisodeMeta } from "@/lib/podcast/seo";
 import { proseParagraphs, showNoteParagraphs } from "@/lib/podcast/show-notes";
+import { relatedOrEmpty } from "@/lib/podcast/secondary";
 
 /**
  * One episode, at a permanent URL — and the single template every episode uses.
@@ -64,7 +65,7 @@ export const Route = createFileRoute("/podcast_/$slug")({
     if (!episode) throw notFound();
 
     const corrected = withContentCorrections(episode);
-    const candidates = await fetchRelatedCandidates();
+    const candidates = await relatedOrEmpty(() => fetchRelatedCandidates());
     return { episode: corrected, related: selectRelatedEpisodes(corrected, candidates) };
   },
 

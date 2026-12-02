@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 import { createFileRoute } from "@tanstack/react-router";
 import { ShieldCheck, Users, type LucideIcon } from "lucide-react";
 import * as React from "react";
@@ -20,6 +21,7 @@ import brettPhoto from "@/assets/brett-christoffel.png";
 export const Route = createFileRoute("/be-human-ai/")({
   head: () => ({
     meta: [
+      ...pageSocialMeta("/be-human-ai", "The Blueprint — Be Human Intelligence", "Human readiness, governance and sovereignty, and intelligence strategy. One clear position on artificial intelligence, for a small number of organizations at a time."),
       { title: "The Blueprint — Be Human Intelligence" },
       {
         name: "description",
@@ -34,6 +36,7 @@ export const Route = createFileRoute("/be-human-ai/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: pageCanonical("/be-human-ai"),
   }),
   component: BlueprintPage,
 });

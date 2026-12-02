@@ -2,11 +2,11 @@ import { describe, expect, test } from "bun:test";
 
 import { SITE_ORIGIN, episodeUrl } from "../sanity/config";
 import {
-  DEFAULT_SHARE_IMAGE_PATH,
   SERIES_NAME,
   buildEpisodeJsonLd,
   buildEpisodeMeta,
   episodeTitle,
+  episodeDescription,
   shareImageUrl,
   type SeoEpisode,
 } from "./seo";
@@ -37,9 +37,10 @@ function episode(overrides: Partial<SeoEpisode> = {}): SeoEpisode {
     slug: { current: "jenn-harper-cheekbone-beauty" },
     title: "Building Cheekbone Beauty",
     excerpt: "An Indigenous-owned cosmetics company built on giving back.",
-    episodeNumber: 5,
+    episodeNumber: 55,
     guestName: "Jenn Harper",
-    coverArtwork: null,
+    guestPhoto: null,
+    coverArtwork: COVER_REF,
     shareCard: null,
     audioUrl: "https://mcdn.podbean.com/a.mp3",
     publishedAt: "2025-02-01T00:00:00.000Z",
@@ -50,47 +51,55 @@ function episode(overrides: Partial<SeoEpisode> = {}): SeoEpisode {
 
 /* ------------------------------------------------- the precedence chain -- */
 
-describe("shareImageUrl precedence", () => {
-  test("real coverArtwork wins when both it and a generated card exist", () => {
-    const url = shareImageUrl(episode({ coverArtwork: COVER_REF, shareCard: CARD_REF }));
-    expect(url).toContain(COVER_HASH);
-    expect(url).not.toContain(CARD_HASH);
+describe("share images match the actual hero subject", () => {
+  test("Sanity guest portrait wins over artwork", () => {
+    const url = shareImageUrl(episode({ guestPhoto: CARD_REF, coverArtwork: COVER_REF }));
+    expect(url).toContain(CARD_HASH);
+    expect(url).not.toContain(COVER_HASH);
+    expect(url).toContain("w=1200&h=630");
   });
 
-  test("coverArtwork alone is used", () => {
+  test("artwork is used when it is the hero source", () => {
     expect(shareImageUrl(episode({ coverArtwork: COVER_REF }))).toContain(COVER_HASH);
   });
 
-  test("the generated card is used when there is no real artwork", () => {
-    const url = shareImageUrl(episode({ coverArtwork: null, shareCard: CARD_REF }));
-    expect(url).toContain(CARD_HASH);
+  test("bundled guest portraits do not tag a different photo", () => {
+    expect(shareImageUrl(episode({ episodeNumber: 5, guestPhoto: CARD_REF, coverArtwork: COVER_REF }))).toBeNull();
   });
 
-  test("neither present falls to the branded default — the real shape of all 39 today", () => {
-    const url = shareImageUrl(episode({ coverArtwork: null, shareCard: null }));
-    expect(url).toBe(`${SITE_ORIGIN}${DEFAULT_SHARE_IMAGE_PATH}`);
+  test("no episode photograph means no explicit social image", () => {
+    const bare = episode({ coverArtwork: null, shareCard: CARD_REF });
+    expect(shareImageUrl(bare)).toBeNull();
+    const tags = buildEpisodeMeta(bare).meta;
+    expect(tags.some((tag) => tag.property === "og:image" || tag.name === "twitter:image")).toBe(false);
+    expect(buildEpisodeJsonLd(bare)).not.toHaveProperty("image");
   });
 
-  test("an absent shareCard field behaves as absent, not as an error", () => {
-    // `shareCard` is generated and does not exist on the schema yet, so the
-    // undefined case is the live one rather than a hypothetical.
-    const { shareCard: _unused, ...withoutField } = episode();
-    expect(shareImageUrl(withoutField as SeoEpisode)).toBe(
-      `${SITE_ORIGIN}${DEFAULT_SHARE_IMAGE_PATH}`,
-    );
+  test("OG and Twitter use the same absolute sized photograph", () => {
+    const tags = buildEpisodeMeta(episode()).meta;
+    const image = tags.find((tag) => tag.property === "og:image")?.content;
+    expect(image).toMatch(/^https:\/\//);
+    expect(tags.find((tag) => tag.name === "twitter:image")?.content).toBe(image);
   });
+});
 
-  test("every branch returns an ABSOLUTE url", () => {
-    // A relative og:image is the classic silent failure: the page looks fine and
-    // the crawler resolves nothing.
-    const cases = [
-      episode({ coverArtwork: COVER_REF }),
-      episode({ shareCard: CARD_REF }),
-      episode(),
-    ];
-    for (const candidate of cases) {
-      expect(shareImageUrl(candidate)).toMatch(/^https:\/\//);
-    }
+ describe("missing-excerpt fallback", () => {
+  test("uses the existing summary for Chris Jones rather than an empty description", () => {
+    const candidate = episode({ slug: { current: "chris-jones-cannabis-xpress" }, excerpt: null, description: "Chris Jones shares his approach to entrepreneurship and people-first leadership." });
+    const description = "Chris Jones shares his approach to entrepreneurship and people-first leadership.";
+    expect(episodeDescription(candidate)).toBe(description);
+    for (const tag of buildEpisodeMeta(candidate).meta.filter((tag) => tag.name === "description" || tag.property === "og:description" || tag.name === "twitter:description")) expect(tag.content).toBe(description);
+    expect(buildEpisodeJsonLd(candidate).description).toBe(description);
+    expect(candidate.excerpt).toBeNull();
+  });
+  test("blank excerpts use a bounded summary without promotional links", () => {
+    const candidate = episode({ excerpt: "   ", description: "Leadership and culture. ".repeat(20) + "Mobile viewers: https://example.com" });
+    expect(episodeDescription(candidate).length).toBeLessThanOrEqual(160);
+    expect(episodeDescription(candidate)).not.toContain("https:");
+    expect(episodeDescription(candidate)).toStartWith("Leadership and culture.");
+  });
+  test("when both fields are absent, only the existing title is used", () => {
+    expect(episodeDescription(episode({ excerpt: null, description: "" }))).toBe("Building Cheekbone Beauty");
   });
 });
 
@@ -167,7 +176,8 @@ describe("buildEpisodeMeta", () => {
     const bare = buildEpisodeMeta(
       episode({ guestName: null, coverArtwork: null, shareCard: null }),
     );
-    expect(bare.meta.length).toBe(meta.meta.length);
+    expect(bare.meta.find((tag) => tag.name === "description")?.content).toBe("An Indigenous-owned cosmetics company built on giving back.");
+    expect(bare.meta.find((tag) => tag.property === "og:url")?.content).toBe("https://thebehumancompany.ca/podcast/jenn-harper-cheekbone-beauty");
     for (const tag of bare.meta) {
       for (const value of Object.values(tag)) {
         expect(value).not.toContain("null");
@@ -219,7 +229,7 @@ describe("buildEpisodeJsonLd", () => {
   });
 
   test("episodeNumber is present when the episode has one", () => {
-    expect(jsonLd.episodeNumber).toBe(5);
+    expect(jsonLd.episodeNumber).toBe(55);
   });
 
   test("episodeNumber is OMITTED, not null, when the episode has none", () => {

@@ -108,16 +108,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Human readiness, governance, agents and leadership. We help organizations get ready for artificial intelligence without losing what makes them human.",
       },
-      {
-        property: "og:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/eb55abfeecf4f29714d837974fc48a31/id-preview-3502a2a4--d03b88e4-8da1-457b-8afc-3c434677b299.lovable.app-1786826151353.png",
-      },
-      {
-        name: "twitter:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/eb55abfeecf4f29714d837974fc48a31/id-preview-3502a2a4--d03b88e4-8da1-457b-8afc-3c434677b299.lovable.app-1786826151353.png",
-      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { TEAM } from "@/lib/team";
@@ -5,6 +6,9 @@ import { TEAM } from "@/lib/team";
 export const Route = createFileRoute("/who-we-are")({
   head: () => ({
     meta: [
+      ...pageSocialMeta("/who-we-are", "Who We Are — The Be Human Company", "Business leadership, cybersecurity and governance, and human behaviour — the three disciplines behind every Be Human Intelligence engagement."),
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Who We Are — The Be Human Company" },
       {
         name: "description",
@@ -17,6 +21,7 @@ export const Route = createFileRoute("/who-we-are")({
         content: "No single discipline can lead this transformation alone.",
       },
     ],
+    links: pageCanonical("/who-we-are"),
   }),
   component: WhoWeAre,
 });

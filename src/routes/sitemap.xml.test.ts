@@ -36,8 +36,8 @@ function stubFetch(respond: () => Response) {
 }
 
 const EPISODES = [
-  { slug: { current: "jenn-harper-cheekbone-beauty" }, updatedAt: "2025-02-01T00:00:00.000Z" },
-  { slug: { current: "joao-ribeiro-elements-brazil" }, updatedAt: "2025-03-01T00:00:00.000Z" },
+  { id: "episode-a", slug: { current: "jenn-harper-cheekbone-beauty" }, updatedAt: "2025-02-01T00:00:00.000Z" },
+  { id: "episode-b", slug: { current: "joao-ribeiro-elements-brazil" }, updatedAt: "2025-03-01T00:00:00.000Z" },
 ];
 
 /**
@@ -72,7 +72,8 @@ describe("the shared page list", () => {
     // floor that makes them mean something.
     expect(STATIC_PATHS.length).toBeGreaterThanOrEqual(9);
     expect(STATIC_PATHS).toContain("/");
-    expect(STATIC_PATHS).toContain("/be-human-ai");
+    expect(STATIC_PATHS).not.toContain("/be-human-ai");
+    expect(STATIC_PATHS).toContain("/next-generation-ceo");
     expect(STATIC_PATHS).toContain("/who-we-are");
     expect(STATIC_PATHS).toContain("/why-we-exist");
   });
@@ -118,6 +119,7 @@ describe("reachable Sanity", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("Content-Type")).toContain("xml");
+    expect(response.headers.get("Cache-Control")).toBe("public, max-age=300, must-revalidate");
   });
 
   test("every <loc> is absolute against the canonical origin", async () => {

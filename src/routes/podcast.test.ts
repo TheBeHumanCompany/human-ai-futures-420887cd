@@ -6,6 +6,7 @@ import { DEGRADED_SOURCE_HEADER } from "@/lib/podcast/degraded-status";
 import { toBrowsable, type EpisodeListItem } from "@/lib/podcast/episode";
 import { browseEpisodes, DEFAULT_BROWSE_STATE } from "@/lib/podbean";
 import { Route } from "./podcast";
+import { archiveWindow, archiveUrl, validateArchiveSearch } from "@/lib/podcast/archive";
 
 /**
  * The directory, after the image-led redesign.
@@ -154,24 +155,30 @@ describe("episode numbers live in metadata, never in the title", () => {
   });
 });
 
-describe("incremental render", () => {
-  // The mobile-pagination rework splits the old one-expression slice: the
-  // featured episode still leads (`visible.slice(1)`), the desktop grid is
-  // capped at `shown`, and mobile pages through MOBILE_PAGE_SIZE instead.
-  test("a page size is declared and the grid is sliced by it", () => {
-    expect(ROUTE).toMatch(/const PAGE_SIZE = 9;/);
-    expect(ROUTE).toMatch(/const MOBILE_PAGE_SIZE = 6;/);
-    expect(ROUTE).toMatch(/visible\s*\.slice\(1\)/);
-    expect(ROUTE).toContain("gridEpisodes.slice(0, shown)");
+describe("crawlable archive windows", () => {
+  const episodes = Array.from({ length: 106 }, (_, index) => episode(`episode-${index}`));
+  test("desktop pages expose all 106 episodes, including the final six archive entries", () => {
+    const first = archiveWindow(episodes, {});
+    expect(first.items.map((e) => e.slug.current)).toEqual(Array.from({ length: 9 }, (_, i) => `episode-${i + 1}`));
+    const visited = new Set([first.featured?.slug.current]);
+    for (let page = 1; page <= first.pageCount; page++) for (const item of archiveWindow(episodes, { page }).items) visited.add(item.slug.current);
+    expect(first.pageCount).toBe(12);
+    expect(archiveWindow(episodes, { page: 12 }).items.map((e) => e.slug.current)).toEqual(["episode-100", "episode-101", "episode-102", "episode-103", "episode-104", "episode-105"]);
+    expect(visited.size).toBe(106);
   });
-
-  test("a View all control exists and is conditional on there being more", () => {
-    expect(ROUTE).toContain("View all episodes");
-    expect(ROUTE).toContain("shown + 1 < visible.length");
+  test("mobile page URLs expose the same six-entry window on the server", () => {
+    expect(archiveWindow(episodes, { page: 2, size: 6 }).items.map((e) => e.slug.current)).toEqual(["episode-7", "episode-8", "episode-9", "episode-10", "episode-11", "episode-12"]);
+    expect(archiveWindow(episodes, { size: 6 }).pageCount).toBe(18);
   });
-
-  test("the window resets when the query changes", () => {
-    expect(ROUTE).toContain("setShown(PAGE_SIZE), [browse]");
+  test("canonical URLs preserve the public podcast path and page state", () => {
+    expect(archiveUrl(1, 9)).toBe("https://thebehumancompany.ca/podcast");
+    expect(archiveUrl(2, 9)).toBe("https://thebehumancompany.ca/podcast?page=2");
+    expect(archiveUrl(2, 6)).toBe("https://thebehumancompany.ca/podcast?page=2&size=6");
+  });
+  test("out-of-range input cannot create infinite archive windows", () => {
+    expect(archiveWindow(episodes, { page: 100000 }).page).toBe(12);
+    expect(archiveWindow(episodes, { page: -4 }).page).toBe(1);
+    expect(validateArchiveSearch({ page: "broken", size: 100000 })).toEqual({});
   });
 });
 

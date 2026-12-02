@@ -185,13 +185,13 @@ function errorDescription(body: Record<string, unknown>): string | undefined {
   return "unknown error";
 }
 
-function queryUrl(query: string, params: Record<string, unknown>): string {
+function queryUrl(query: string, params: Record<string, unknown>, endpoint = QUERY_ENDPOINT): string {
   const search = new URLSearchParams({ query, perspective: "published" });
   for (const [key, value] of Object.entries(params)) {
     // Sanity expects params as `$name`, JSON-encoded.
     search.set(`$${key}`, JSON.stringify(value));
   }
-  return `${QUERY_ENDPOINT}?${search}`;
+  return `${endpoint}?${search}`;
 }
 
 /**
@@ -212,8 +212,12 @@ export async function groq<T>(
   query: string,
   params: Record<string, unknown> = {},
   signal?: AbortSignal,
+  options: { fresh?: boolean } = {},
 ): Promise<T> {
-  const url = queryUrl(query, params);
+  const endpoint = options.fresh
+    ? `${SANITY_MUTATE_HOST}/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}`
+    : QUERY_ENDPOINT;
+  const url = queryUrl(query, params, endpoint);
   const useGet = new TextEncoder().encode(url).length <= GET_URL_LIMIT;
 
   const request: RequestInit = useGet
@@ -225,9 +229,10 @@ export async function groq<T>(
       };
 
   const response = await send(
-    useGet ? url : QUERY_ENDPOINT,
+    useGet ? url : endpoint,
     {
       ...request,
+      ...(options.fresh ? { cache: "no-store" as const } : {}),
       headers: { accept: "application/json", ...(request.headers ?? {}) },
       signal: signal ?? AbortSignal.timeout(QUERY_TIMEOUT_MS),
     },

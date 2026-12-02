@@ -5,6 +5,7 @@ import { DEGRADED_RETRY_AFTER_SECONDS } from "@/lib/podcast/degraded-status";
 import { fetchSitemapEntriesFn } from "@/lib/podcast/queries";
 import { SITE_ORIGIN, episodeUrl } from "@/lib/sanity/config";
 import { sitemapSurfaces } from "@/lib/surfaces";
+import { escapeXml } from "@/lib/seo/sitemap";
 
 // Canonical origin, confirmed 2026-08-05. Sitemap entries must be absolute;
 // until this was set the sitemap emitted bare paths, which crawlers reject.
@@ -71,7 +72,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             // what an episode's URL is. The pathname is taken back off because
             // the emitter below re-adds the origin for every entry.
             path: new URL(episodeUrl(episode.slug.current)).pathname,
-            lastmod: episode.updatedAt,
+            ...(episode.updatedAt ? { lastmod: episode.updatedAt } : {}),
             changefreq: "yearly",
             priority: "0.8",
           });
@@ -80,8 +81,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = entries.map((e) =>
           [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
-            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
+            `    <loc>${escapeXml(`${BASE_URL}${e.path}`)}</loc>`,
+            e.lastmod ? `    <lastmod>${escapeXml(e.lastmod)}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
@@ -100,7 +101,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         return new Response(xml, {
           headers: {
             "Content-Type": "application/xml",
-            "Cache-Control": "public, max-age=3600",
+            "Cache-Control": "public, max-age=300, must-revalidate",
           },
         });
       },

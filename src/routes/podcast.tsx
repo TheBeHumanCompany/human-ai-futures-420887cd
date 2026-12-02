@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useRef, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import podcastImage from "@/assets/podcast.jpg";
@@ -14,20 +14,19 @@ import {
 } from "@/lib/podcast/degraded-status";
 import { toBrowsable, type EpisodeListItem } from "@/lib/podcast/episode";
 import { fetchEpisodeList } from "@/lib/podcast/queries";
-
-/** Rows rendered before "View all episodes". */
-const PAGE_SIZE = 9;
-
-/** Episodes per paginated page on mobile. */
-const MOBILE_PAGE_SIZE = 6;
+import { archiveSearch, archiveUrl, archiveWindow, validateArchiveSearch } from "@/lib/podcast/archive";
+import { SERIES_NAME } from "@/lib/podcast/seo";
+import { absoluteUrl } from "@/lib/sanity/config";
 
 export const Route = createFileRoute("/podcast")({
+  validateSearch: validateArchiveSearch,
+  loaderDeps: ({ search }) => search,
   /**
    * No catch. A Sanity outage must reach the router as an errored match so the
    * page says "temporarily unavailable" rather than rendering an empty
    * catalogue, which would claim this show has no episodes.
    */
-  loader: async () => ({ episodes: await fetchEpisodeList() }),
+  loader: async ({ deps }) => ({ episodes: await fetchEpisodeList(), search: deps }),
 
   headers: ({ match }): Record<string, string> =>
     match.status === "error"
@@ -38,9 +37,14 @@ export const Route = createFileRoute("/podcast")({
       : {},
 
   errorComponent: PodcastDegraded,
-  head: () => ({
+  head: ({ loaderData, match }) => {
+    const archive = archiveWindow(loaderData?.episodes ?? [], match.search);
+    const title = `The People-Driven CEO Podcast — The Be Human Company${archive.page > 1 ? ` — Archive page ${archive.page}${archive.size === 6 ? " (6 per page)" : ""}` : ""}`;
+    const description = "Conversations on leadership, AI, culture and building organizations where humanity becomes the competitive advantage.";
+    const url = archiveUrl(archive.page, archive.size);
+    return {
     meta: [
-      { title: "The People-Driven CEO Podcast — The Be Human Company" },
+      { title },
       {
         name: "description",
         content:
@@ -52,14 +56,25 @@ export const Route = createFileRoute("/podcast")({
         content: "Where leaders prepare for the New Human Era.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
-  }),
+    links: [{ rel: "canonical", href: url }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      "@context": "https://schema.org", "@type": "PodcastSeries",
+      name: SERIES_NAME, description, url: absoluteUrl("/podcast"),
+    }) }],
+  };
+  },
   component: Podcast,
 });
 
 function Podcast() {
   const { episodes } = Route.useLoaderData();
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
   const isMobile = useIsMobile();
   const [browse, setBrowse] = useState(DEFAULT_BROWSE_STATE);
 
@@ -74,12 +89,6 @@ function Podcast() {
     [browsable, browse],
   );
 
-  const [shown, setShown] = useState(PAGE_SIZE);
-  useEffect(() => setShown(PAGE_SIZE), [browse]);
-
-  // Mobile browses the archive a page at a time rather than scrolling forever.
-  const [page, setPage] = useState(1);
-  useEffect(() => setPage(1), [browse, isMobile]);
   const archiveRef = useRef<HTMLDivElement>(null);
 
   // The newest episode leads. Previously this pinned episode 5 as "Latest
@@ -87,26 +96,19 @@ function Podcast() {
   // episode landed mid-grid and read as missing.
   const featured = visible[0]?.source;
 
-  const gridEpisodes = useMemo<EpisodeListItem[]>(
-    () =>
-      visible
-        .slice(1)
-        .map((row) => row.source)
-        .filter((episode): episode is EpisodeListItem => episode !== undefined),
-    [visible],
-  );
-
-  const pageCount = Math.max(1, Math.ceil(gridEpisodes.length / MOBILE_PAGE_SIZE));
-  const current = Math.min(page, pageCount);
-  const rest = isMobile
-    ? gridEpisodes.slice((current - 1) * MOBILE_PAGE_SIZE, current * MOBILE_PAGE_SIZE)
-    : gridEpisodes.slice(0, shown);
+  const archive = archiveWindow(visible, search, search.size === undefined && isMobile);
+  const { page: current, pageCount, size } = archive;
+  const rest = archive.items.map((row) => row.source);
 
   const filtered = browse.query.trim() !== "";
 
-  function goToPage(next: number) {
-    setPage(Math.min(Math.max(next, 1), pageCount));
+  function scrollToArchive() {
     archiveRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function updateBrowse(next: typeof browse) {
+    setBrowse(next);
+    if (search.page) void navigate({ search: archiveSearch(1, size), resetScroll: false });
   }
 
   return (
@@ -161,7 +163,7 @@ function Podcast() {
               </p>
               <button
                 type="button"
-                onClick={() => setBrowse(DEFAULT_BROWSE_STATE)}
+                onClick={() => updateBrowse(DEFAULT_BROWSE_STATE)}
                 className="eyebrow link-underline mt-4 text-ink"
               >
                 Clear filters
@@ -184,7 +186,7 @@ function Podcast() {
                   <input
                     type="search"
                     value={browse.query}
-                    onChange={(event) => setBrowse((s) => ({ ...s, query: event.target.value }))}
+                    onChange={(event) => updateBrowse({ ...browse, query: event.target.value })}
                     placeholder="Search episodes, guests, or keywords"
                     aria-label="Search episodes, guests, or keywords"
                     className="w-full rounded-full border border-hairline-dark bg-cream py-2.5 pl-11 pr-9 text-sm text-ink outline-none placeholder:text-ink/50 focus-visible:border-ink"
@@ -192,7 +194,7 @@ function Podcast() {
                   {browse.query && (
                     <button
                       type="button"
-                      onClick={() => setBrowse((s) => ({ ...s, query: "" }))}
+                      onClick={() => updateBrowse({ ...browse, query: "" })}
                       aria-label="Clear search"
                       className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-ink/50 hover:text-ink"
                     >
@@ -216,7 +218,7 @@ function Podcast() {
                     <select
                       value={browse.sort}
                       onChange={(event) =>
-                        setBrowse((s) => ({ ...s, sort: event.target.value as typeof s.sort }))
+                        updateBrowse({ ...browse, sort: event.target.value as typeof browse.sort })
                       }
                       className="border-b border-hairline-dark bg-transparent py-1.5 pr-6 text-sm font-semibold text-ink outline-none focus-visible:border-ink"
                     >
@@ -241,20 +243,14 @@ function Podcast() {
                   aria-label="Episode pages"
                   className="mt-8 flex items-center justify-center gap-2"
                 >
-                  <button
-                    type="button"
-                    onClick={() => goToPage(current - 1)}
-                    disabled={current === 1}
-                    aria-label="Previous page"
-                    className="flex size-9 items-center justify-center rounded-full border border-hairline-dark text-ink disabled:opacity-35"
-                  >
-                    <span aria-hidden>‹</span>
-                  </button>
+                  {current > 1 ? <Link
+                    to="/podcast" search={archiveSearch(current - 1, size)} resetScroll={false} onClick={scrollToArchive}
+                    aria-label="Previous page" className="flex size-9 items-center justify-center rounded-full border border-hairline-dark text-ink"
+                  ><span aria-hidden>‹</span></Link> : <span aria-disabled="true" className="flex size-9 items-center justify-center rounded-full border border-hairline-dark text-ink opacity-35"><span aria-hidden>‹</span></span>}
                   {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
-                    <button
+                    <Link
                       key={number}
-                      type="button"
-                      onClick={() => goToPage(number)}
+                      to="/podcast" search={archiveSearch(number, size)} resetScroll={false} onClick={scrollToArchive}
                       aria-current={number === current ? "page" : undefined}
                       className={`flex size-9 items-center justify-center rounded-full text-sm font-semibold ${
                         number === current
@@ -263,29 +259,24 @@ function Podcast() {
                       }`}
                     >
                       {number}
-                    </button>
+                    </Link>
                   ))}
-                  <button
-                    type="button"
-                    onClick={() => goToPage(current + 1)}
-                    disabled={current === pageCount}
-                    aria-label="Next page"
-                    className="flex size-9 items-center justify-center rounded-full border border-hairline-dark text-ink disabled:opacity-35"
-                  >
-                    <span aria-hidden>›</span>
-                  </button>
+                  {current < pageCount ? <Link
+                    to="/podcast" search={archiveSearch(current + 1, size)} resetScroll={false} onClick={scrollToArchive}
+                    aria-label="Next page" className="flex size-9 items-center justify-center rounded-full border border-hairline-dark text-ink"
+                  ><span aria-hidden>›</span></Link> : <span aria-disabled="true" className="flex size-9 items-center justify-center rounded-full border border-hairline-dark text-ink opacity-35"><span aria-hidden>›</span></span>}
                 </nav>
               )}
 
-              {!isMobile && shown + 1 < visible.length && (
-                <div className="mt-12 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setShown((count) => count + PAGE_SIZE)}
+              {!isMobile && pageCount > 1 && (
+                <div className="mt-12 flex justify-center gap-4">
+                  {current > 1 && <Link to="/podcast" search={archiveSearch(current - 1, size)} resetScroll={false} onClick={scrollToArchive} className="eyebrow rounded-full border border-ink px-8 py-4 text-ink transition-colors hover:bg-ink hover:text-cream">← Previous</Link>}
+                  {current < pageCount && <Link
+                    to="/podcast" search={archiveSearch(current + 1, size)} resetScroll={false} onClick={scrollToArchive}
                     className="eyebrow rounded-full border border-ink px-8 py-4 text-ink transition-colors hover:bg-ink hover:text-cream"
                   >
                     View all episodes <span aria-hidden>→</span>
-                  </button>
+                  </Link>}
                 </div>
               )}
             </>

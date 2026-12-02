@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ARCHIVE_PLAYLIST_URL } from "@/lib/brand";
@@ -14,6 +15,9 @@ let activeVideo: string | null = null;
 export const Route = createFileRoute("/the-human-archive")({
   head: () => ({
     meta: [
+      ...pageSocialMeta("/the-human-archive", "The Human Archive — Real Stories. Real Humans.", "A growing archive of conversations, experiences and perspectives exploring what it means to be human."),
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "The Human Archive — Real Stories. Real Humans." },
       {
         name: "description",
@@ -26,6 +30,7 @@ export const Route = createFileRoute("/the-human-archive")({
         content: "Documentary portraits and conversations from around the world.",
       },
     ],
+    links: pageCanonical("/the-human-archive"),
   }),
   component: Archive,
 });

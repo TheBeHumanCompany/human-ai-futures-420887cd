@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 import { OperatingSystem } from "@/components/ceo/operating-system";
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
@@ -15,6 +16,7 @@ import { ReportShowcase } from "@/components/ceo/report-showcase";
 export const Route = createFileRoute("/next-generation-ceo")({
   head: () => ({
     meta: [
+      ...pageSocialMeta("/next-generation-ceo", "The Next Generation CEO — A private founding program for eight CEOs", "Eight CEOs. Your own Chief AI Officer. 24 live sessions. A private founding program from The Be Human Company."),
       { title: "The Next Generation CEO — A private founding program for eight CEOs" },
       {
         name: "description",
@@ -29,6 +31,7 @@ export const Route = createFileRoute("/next-generation-ceo")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: pageCanonical("/next-generation-ceo"),
   }),
   component: CeoPage,
 });

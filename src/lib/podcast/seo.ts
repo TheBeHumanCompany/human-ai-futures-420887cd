@@ -1,5 +1,6 @@
 import { absoluteUrl, episodeUrl } from "../sanity/config";
-import { ogImageUrl } from "../sanity/image";
+import { episodeShareImage } from "./imagery";
+import { cleanShowNotes } from "./show-notes";
 
 /**
  * Everything a shared link renders: the meta tags, the structured data, and the
@@ -9,16 +10,12 @@ import { ogImageUrl } from "../sanity/image";
  * guest posts `/podcast/<slug>` on LinkedIn; what that link renders — the title,
  * the description, the picture — is what the work is for. So the rules here are
  * absolute rather than best-effort: every URL is absolute because a crawler has
- * no page context to resolve a relative one against, and the share image always
- * resolves to *something*, because a card with a broken image is worse than a
- * card with a generic one.
+ * no page context to resolve a relative one against. Explicit share images use
+ * a sized rendition of the actual page photograph, or are omitted.
  */
 
 /** The series, named as the feed and the directory page already name it. */
 export const SERIES_NAME = "The People-Driven CEO Podcast";
-
-/** Guaranteed to exist so `og:image` can never fail to resolve. */
-export const DEFAULT_SHARE_IMAGE_PATH = "/og-default.png";
 
 /**
  * The fields SEO assembly needs — structural rather than the full episode, so
@@ -31,11 +28,12 @@ export const DEFAULT_SHARE_IMAGE_PATH = "/og-default.png";
 export interface SeoEpisode {
   slug: { current: string };
   title: string;
-  excerpt: string;
+  excerpt: string | null;
   description?: string;
   episodeNumber: number | null;
   guestName: string | null;
   coverArtwork: string | null;
+  guestPhoto?: string | null;
   shareCard?: string | null;
   audioUrl: string;
   publishedAt: string;
@@ -43,25 +41,25 @@ export interface SeoEpisode {
 }
 
 /**
- * The share image, by precedence: real artwork, then the generated card, then
- * the branded default.
- *
- * Ordered this way because each step is a weaker claim about the episode. Real
- * `coverArtwork` is what someone chose for it; a generated card is derived from
- * its title and guest; the default says only that this is the show. Falling the
- * other way would let a generic card outrank real artwork.
- *
- * Always returns an absolute URL. `ogImageUrl` already returns absolute CDN
- * URLs for Sanity assets; the default is a site-relative path and is made
- * absolute here rather than at each call site, because "the one that got
- * forgotten" is exactly how a relative `og:image` reaches production.
+ * The hero's subject with a social-sized crop. Bundled portraits without an
+ * absolute sized rendition and pages without imagery omit explicit image tags.
  */
-export function shareImageUrl(episode: SeoEpisode): string {
-  return (
-    ogImageUrl(episode.coverArtwork) ??
-    ogImageUrl(episode.shareCard ?? null) ??
-    absoluteUrl(DEFAULT_SHARE_IMAGE_PATH)
-  );
+export function shareImageUrl(episode: SeoEpisode): string | null {
+  return episodeShareImage({
+    episodeNumber: episode.episodeNumber,
+    guestPhoto: episode.guestPhoto ?? null,
+    coverArtwork: episode.coverArtwork,
+  });
+}
+
+/** Metadata-only fallback; visible copy and CMS fields are never rewritten. */
+export function episodeDescription(episode: SeoEpisode): string {
+  if (episode.excerpt?.trim()) return episode.excerpt.trim();
+  const source = (cleanShowNotes(episode.description) || episode.title).replace(/\s+/g, " ").trim();
+  if (source.length <= 160) return source;
+  const cut = source.slice(0, 159);
+  const boundary = cut.lastIndexOf(" ");
+  return `${boundary > 100 ? cut.slice(0, boundary) : cut}…`;
 }
 
 /**
@@ -94,25 +92,26 @@ export function buildEpisodeMeta(episode: SeoEpisode): {
   const url = episodeUrl(episode.slug.current);
   const title = episodeTitle(episode);
   const image = shareImageUrl(episode);
+  const description = episodeDescription(episode);
 
   return {
     meta: [
       { title },
-      { name: "description", content: episode.excerpt },
+      { name: "description", content: description },
 
       { property: "og:type", content: "article" },
       { property: "og:title", content: title },
-      { property: "og:description", content: episode.excerpt },
+      { property: "og:description", content: description },
       { property: "og:url", content: url },
-      { property: "og:image", content: image },
+      ...(image ? [{ property: "og:image", content: image }] : []),
       { property: "og:site_name", content: SERIES_NAME },
 
       // `summary_large_image` rather than `summary`: the card is a 1200×630
       // crop, and the small variant would letterbox it into a thumbnail.
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
-      { name: "twitter:description", content: episode.excerpt },
-      { name: "twitter:image", content: image },
+      { name: "twitter:description", content: description },
+      ...(image ? [{ name: "twitter:image", content: image }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -135,7 +134,7 @@ export function buildEpisodeJsonLd(episode: SeoEpisode): Record<string, unknown>
     name: episode.title,
     url,
     datePublished: episode.publishedAt,
-    description: episode.excerpt,
+    description: episodeDescription(episode),
     associatedMedia: {
       "@type": "MediaObject",
       contentUrl: episode.audioUrl,
@@ -145,7 +144,7 @@ export function buildEpisodeJsonLd(episode: SeoEpisode): Record<string, unknown>
       name: SERIES_NAME,
       url: absoluteUrl("/podcast"),
     },
-    image: shareImageUrl(episode),
+    ...(shareImageUrl(episode) ? { image: shareImageUrl(episode) } : {}),
   };
 
   if (episode.episodeNumber !== null) jsonLd.episodeNumber = episode.episodeNumber;

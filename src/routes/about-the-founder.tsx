@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 import { createFileRoute } from "@tanstack/react-router";
 
 import aocFoodDrive from "@/assets/founder-aoc-fooddrive.webp";
@@ -38,6 +39,7 @@ import founderBikeBehumn from "@/assets/founder-bike-behumn.webp";
 export const Route = createFileRoute("/about-the-founder")({
   head: () => ({
     meta: [
+      ...pageSocialMeta("/about-the-founder", "Meet the Founder — A Life Spent Building", "Shane James on the businesses, teams and movements that led to The Be Human Company: a life spent building, and why this is the work he has devoted it to."),
       { title: "Meet the Founder — A Life Spent Building" },
       {
         name: "description",
@@ -53,6 +55,7 @@ export const Route = createFileRoute("/about-the-founder")({
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: pageCanonical("/about-the-founder"),
   }),
   component: Founder,
 });

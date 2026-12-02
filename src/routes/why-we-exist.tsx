@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, Lightbulb, Users } from "lucide-react";
 
@@ -8,6 +9,7 @@ import generationsPortrait from "@/assets/generations-portrait.png";
 export const Route = createFileRoute("/why-we-exist")({
   head: () => ({
     meta: [
+      ...pageSocialMeta("/why-we-exist", "Why We Exist — The Be Human Company", "As technology becomes more powerful, humanity has to become more intentional. Why this company exists, and what it is for."),
       { title: "Why We Exist — The Be Human Company" },
       {
         name: "description",
@@ -22,6 +24,7 @@ export const Route = createFileRoute("/why-we-exist")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: pageCanonical("/why-we-exist"),
   }),
   component: WhyWeExist,
 });

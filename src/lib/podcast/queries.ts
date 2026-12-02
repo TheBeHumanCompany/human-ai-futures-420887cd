@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { groq } from "../sanity/http";
+import { groq, SanityHttpError } from "../sanity/http";
+import { documentLastmod, validEpisodeSlug } from "../seo/sitemap";
 import { EPISODE_LIST_PROJECTION, EPISODE_PROJECTION, project } from "../sanity/projection-map";
 import type { EpisodeListItem, SanityEpisode } from "./episode";
 
@@ -60,11 +61,12 @@ export const RELATED_CANDIDATES_QUERY = EPISODE_LIST_QUERY;
  * not in the projection map — that map governs authored content, and adding a
  * system timestamp to it would imply the schema contract should cover it.
  */
-export const SITEMAP_ENTRIES_QUERY = `${PUBLISHED} | order(publishedAt desc){"slug": slug, "updatedAt": _updatedAt}`;
+export const SITEMAP_PAGE_SIZE = 100;
+export const SITEMAP_ENTRIES_QUERY = `${PUBLISHED}[_id > $after] | order(_id asc)[0...${SITEMAP_PAGE_SIZE}]{"id": _id, "slug": slug, "updatedAt": _updatedAt}`;
 
 export interface SitemapEntry {
   slug: { current: string };
-  updatedAt: string;
+  updatedAt?: string;
 }
 
 /**
@@ -87,7 +89,27 @@ export async function fetchRelatedCandidatesFn(): Promise<EpisodeListItem[]> {
 }
 
 export async function fetchSitemapEntriesFn(): Promise<SitemapEntry[]> {
-  return groq<SitemapEntry[]>(SITEMAP_ENTRIES_QUERY);
+  const entries: SitemapEntry[] = [];
+  const slugs = new Set<string>();
+  let after = "";
+  while (true) {
+    const result = await groq<unknown>(SITEMAP_ENTRIES_QUERY, { after }, undefined, { fresh: true });
+    if (!Array.isArray(result) || result.length > SITEMAP_PAGE_SIZE) {
+      throw new SanityHttpError("[sanity] Invalid sitemap page");
+    }
+    for (const item of result) {
+      if (!item || typeof item !== "object" || typeof item.id !== "string" || item.id <= after || !validEpisodeSlug(item.slug?.current) || slugs.has(item.slug.current)) {
+        throw new SanityHttpError("[sanity] Invalid or duplicate sitemap episode; refusing partial coverage");
+      }
+      after = item.id;
+      slugs.add(item.slug.current);
+      const updatedAt = documentLastmod(item.updatedAt);
+      entries.push({ slug: { current: item.slug.current }, ...(updatedAt ? { updatedAt } : {}) });
+    }
+    if (result.length < SITEMAP_PAGE_SIZE) return entries;
+    // A single sitemap may contain at most 50,000 URLs; never silently truncate it.
+    if (entries.length >= 49_990) throw new SanityHttpError("[sanity] Catalogue requires a sitemap index");
+  }
 }
 
 /**
@@ -100,7 +122,7 @@ export async function fetchSitemapEntriesFn(): Promise<SitemapEntry[]> {
  * with a clear message instead of producing a confusing empty result.
  */
 export function validateSlug(data: unknown): string {
-  if (typeof data !== "string" || data.length === 0) {
+  if (!validEpisodeSlug(data)) {
     throw new Error(`[podcast] expected a non-empty slug string, received ${typeof data}`);
   }
   return data;

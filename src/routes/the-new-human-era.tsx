@@ -1,3 +1,4 @@
+import { pageCanonical, pageSocialMeta } from "@/lib/seo/page";
 /**
  * `/the-new-human-era` — the manifesto, rebuilt (Phase 5).
  *
@@ -35,6 +36,9 @@ import { ARCHIVE, HOME_PRINCIPLES } from "@/lib/content";
 export const Route = createFileRoute("/the-new-human-era")({
   head: () => ({
     meta: [
+      ...pageSocialMeta("/the-new-human-era", "The New Human Era — Technology is advancing, and humanity has to advance with it", "The greatest opportunity of the AI age is not simply to build more powerful technology. It is to become more powerful human beings because of it."),
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "The New Human Era — Technology is advancing, and humanity has to advance with it" },
       {
         name: "description",
@@ -51,6 +55,7 @@ export const Route = createFileRoute("/the-new-human-era")({
           "Human Wealth, Human Debt and Human Reps. A manifesto for practicing your humanity.",
       },
     ],
+    links: pageCanonical("/the-new-human-era"),
   }),
   component: NewHumanEra,
 });

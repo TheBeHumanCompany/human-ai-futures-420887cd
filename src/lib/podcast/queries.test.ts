@@ -444,3 +444,70 @@ describe("validateSlug", () => {
     }
   });
 });
+
+describe("automated complete sitemap membership", () => {
+  const rows = () => Array.from({ length: 106 }, (_, i) => ({
+    id: `episode-${String(i).padStart(4, "0")}`,
+    slug: { current: `guest-${i}` },
+    updatedAt: "2026-11-30T21:51:33Z",
+  }));
+
+  test("all 106 published episodes are read across stable cursor pages with no token or CDN", async () => {
+    const episodes = rows();
+    const requests = stubFetch((request) => {
+      const after = JSON.parse(new URL(request.url).searchParams.get("$after") ?? '""');
+      return ok(episodes.filter((e) => e.id > after).slice(0, 100));
+    });
+    const result = await fetchSitemapEntriesFn();
+    expect(result.map((e) => e.slug.current)).toEqual(episodes.map((e) => e.slug.current));
+    expect(requests.length).toBe(2);
+    const second = requests[1];
+    if (!second) throw new Error("Missing second cursor request");
+    expect(JSON.parse(new URL(second.url).searchParams.get("$after") ?? "null")).toBe("episode-0099");
+    for (const request of requests) {
+      expect(new URL(request.url).hostname).toBe("5apyl3sk.api.sanity.io");
+      expect(new URL(request.url).searchParams.get("perspective")).toBe("published");
+      expect(request.headers.has("Authorization")).toBe(false);
+      expect(request.cache).toBe("no-store");
+    }
+  });
+
+  test("a newly published episode appears on the next read without a manual sitemap update", async () => {
+    const episodes = rows();
+    stubFetch((request) => {
+      const after = JSON.parse(new URL(request.url).searchParams.get("$after") ?? '""');
+      return ok(episodes.filter((e) => e.id > after).slice(0, 100));
+    });
+    expect((await fetchSitemapEntriesFn()).length).toBe(106);
+    episodes.push({ id: "episode-0106", slug: { current: "newly-published-guest" }, updatedAt: "2026-12-02T07:00:00Z" });
+    const updated = await fetchSitemapEntriesFn();
+    expect(updated.length).toBe(107);
+    expect(updated.at(-1)?.slug.current).toBe("newly-published-guest");
+  });
+
+  test("a failed second page cannot resolve as a partial sitemap", async () => {
+    const episodes = rows();
+    stubFetch((request) => {
+      const after = JSON.parse(new URL(request.url).searchParams.get("$after") ?? '""');
+      return after ? new Response("Outage", { status: 503 }) : ok(episodes.slice(0, 100));
+    });
+    await expect(fetchSitemapEntriesFn()).rejects.toBeInstanceOf(SanityHttpError);
+  });
+
+  test("malformed rows fail rather than silently removing a published episode", async () => {
+    stubFetch(() => ok([{ id: "episode-1", slug: { current: "../contact" } }]));
+    await expect(fetchSitemapEntriesFn()).rejects.toBeInstanceOf(SanityHttpError);
+    stubFetch(() => ok({ unexpected: [] }));
+    await expect(fetchSitemapEntriesFn()).rejects.toBeInstanceOf(SanityHttpError);
+  });
+
+  test("duplicate canonical slugs fail rather than replacing an episode", async () => {
+    stubFetch(() => ok([{ id: "episode-1", slug: { current: "same-guest" } }, { id: "episode-2", slug: { current: "same-guest" } }]));
+    await expect(fetchSitemapEntriesFn()).rejects.toBeInstanceOf(SanityHttpError);
+  });
+
+  test("a missing modification date is omitted, never filled with today's date", async () => {
+    stubFetch(() => ok([{ id: "episode-1", slug: { current: "existing-guest" }, updatedAt: null }]));
+    expect(await fetchSitemapEntriesFn()).toEqual([{ slug: { current: "existing-guest" } }]);
+  });
+});
