@@ -122,7 +122,14 @@ export function episodeShareImage(episode: Pick<EpisodeListItem, "episodeNumber"
   // Bundled portraits resolve relatively. Without a sized absolute rendition,
   // omit the tags rather than tagging another picture or an unsized original.
   if (suppliedPortrait(episode)) return null;
-  return ogImageUrl(episode.guestPhoto) ?? ogImageUrl(episode.coverArtwork);
+  const image = ogImageUrl(episode.guestPhoto) ?? ogImageUrl(episode.coverArtwork);
+  if (!image) return null;
+  const url = new URL(image);
+  // A source PNG can still exceed a megabyte after resizing. JPEG keeps the
+  // sharing rendition small without changing the displayed photograph.
+  url.searchParams.set("fm", "jpg");
+  url.searchParams.set("q", "75");
+  return url.toString();
 }
 
 /**
