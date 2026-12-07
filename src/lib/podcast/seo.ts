@@ -41,8 +41,8 @@ export interface SeoEpisode {
 }
 
 /**
- * The hero's subject with a social-sized crop. Bundled portraits without an
- * absolute sized rendition and pages without imagery omit explicit image tags.
+ * The hero's subject on a contained social canvas. Every supplied portrait has
+ * a pre-sized absolute rendition; pages without any imagery omit image tags.
  */
 export function shareImageUrl(episode: SeoEpisode): string | null {
   return episodeShareImage({
@@ -103,15 +103,27 @@ export function buildEpisodeMeta(episode: SeoEpisode): {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
-      ...(image ? [{ property: "og:image", content: image }] : []),
+      ...(image
+        ? [
+            { property: "og:image", content: image },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "627" },
+            { property: "og:image:type", content: "image/jpeg" },
+            { property: "og:image:alt", content: `Share image for ${episode.title}` },
+          ]
+        : []),
       { property: "og:site_name", content: SERIES_NAME },
 
-      // `summary_large_image` rather than `summary`: the card is a 1200×630
-      // crop, and the small variant would letterbox it into a thumbnail.
+      // The large-image card uses the same uncropped 1200×627 photograph.
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      ...(image ? [{ name: "twitter:image", content: image }] : []),
+      ...(image
+        ? [
+            { name: "twitter:image", content: image },
+            { name: "twitter:image:alt", content: `Share image for ${episode.title}` },
+          ]
+        : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };

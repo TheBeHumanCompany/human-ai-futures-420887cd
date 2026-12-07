@@ -56,15 +56,17 @@ describe("share images match the actual hero subject", () => {
     const url = shareImageUrl(episode({ guestPhoto: CARD_REF, coverArtwork: COVER_REF }));
     expect(url).toContain(CARD_HASH);
     expect(url).not.toContain(COVER_HASH);
-    expect(url).toContain("w=1200&h=630");
+    expect(url).toContain("w=1200&h=627");
   });
 
   test("artwork is used when it is the hero source", () => {
     expect(shareImageUrl(episode({ coverArtwork: COVER_REF }))).toContain(COVER_HASH);
   });
 
-  test("bundled guest portraits do not tag a different photo", () => {
-    expect(shareImageUrl(episode({ episodeNumber: 5, guestPhoto: CARD_REF, coverArtwork: COVER_REF }))).toBeNull();
+  test("bundled guest portraits use their own sized share card", () => {
+    expect(shareImageUrl(episode({ episodeNumber: 5, guestPhoto: CARD_REF, coverArtwork: COVER_REF }))).toBe(
+      "https://thebehumancompany.ca/og/episodes/episode-5.jpg",
+    );
   });
 
   test("no episode photograph means no explicit social image", () => {
@@ -80,6 +82,9 @@ describe("share images match the actual hero subject", () => {
     const image = tags.find((tag) => tag.property === "og:image")?.content;
     expect(image).toMatch(/^https:\/\//);
     expect(tags.find((tag) => tag.name === "twitter:image")?.content).toBe(image);
+    expect(tags.find((tag) => tag.property === "og:image:width")?.content).toBe("1200");
+    expect(tags.find((tag) => tag.property === "og:image:height")?.content).toBe("627");
+    expect(tags.find((tag) => tag.property === "og:image:type")?.content).toBe("image/jpeg");
   });
 });
 

@@ -623,11 +623,15 @@ describe("image URLs", () => {
     expect(url).toContain("q=80");
   });
 
-  test("the OG variant is a 1200x630 hotspot-aware crop", () => {
-    const url = ogImageUrl(REF)!;
-    expect(url).toContain("w=1200");
-    expect(url).toContain("h=630");
-    expect(url).toContain("fit=crop");
+  test("the OG variant contains the whole photo on a padded 1200x627 brand canvas", () => {
+    const url = new URL(ogImageUrl(REF)!);
+    expect(url.searchParams.get("w")).toBe("1200");
+    expect(url.searchParams.get("h")).toBe("627");
+    expect(url.searchParams.get("fit")).toBe("fill");
+    expect(url.searchParams.get("pad")).toBe("40");
+    expect(url.searchParams.get("bg")).toBe("1c1b18");
+    expect(url.searchParams.get("fm")).toBe("jpg");
+    expect(url.searchParams.has("auto")).toBe(false);
   });
 
   test("reads the ref out of an image field", () => {

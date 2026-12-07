@@ -43,6 +43,7 @@ import guestEp3 from "@/assets/guest-ep3.png";
 import guestEp2 from "@/assets/guest-ep2.png";
 import guestEp1 from "@/assets/guest-ep1.png";
 import { imageUrl, ogImageUrl } from "@/lib/sanity/image";
+import { absoluteUrl } from "@/lib/sanity/config";
 import type { EpisodeListItem } from "./episode";
 
 /**
@@ -117,19 +118,15 @@ export function studioStill(episode: Pick<EpisodeListItem, "episodeNumber">): st
   return STUDIO_STILLS[Math.abs(episode.episodeNumber ?? 0) % STUDIO_STILLS.length] ?? studioA;
 }
 
-/** Share the hero's actual subject, not an unrelated default or alternate photograph. */
+/** Share the hero's actual subject on an exact, non-cropped 1200×627 canvas. */
 export function episodeShareImage(episode: Pick<EpisodeListItem, "episodeNumber" | "guestPhoto" | "coverArtwork">): string | null {
-  // Bundled portraits resolve relatively. Without a sized absolute rendition,
-  // omit the tags rather than tagging another picture or an unsized original.
-  if (suppliedPortrait(episode)) return null;
-  const image = ogImageUrl(episode.guestPhoto) ?? ogImageUrl(episode.coverArtwork);
-  if (!image) return null;
-  const url = new URL(image);
-  // A source PNG can still exceed a megabyte after resizing. JPEG keeps the
-  // sharing rendition small without changing the displayed photograph.
-  url.searchParams.set("fm", "jpg");
-  url.searchParams.set("q", "75");
-  return url.toString();
+  // Older episodes use supplied local portraits rather than Sanity assets.
+  // Their share renditions are pre-sized so crawlers receive an absolute JPEG.
+  if (suppliedPortrait(episode) && episode.episodeNumber !== null) {
+    return absoluteUrl(`/og/episodes/episode-${episode.episodeNumber}.jpg`);
+  }
+
+  return ogImageUrl(episode.guestPhoto) ?? ogImageUrl(episode.coverArtwork);
 }
 
 /**

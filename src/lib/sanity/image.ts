@@ -60,10 +60,19 @@ export function imageUrl(
 }
 
 /**
- * The Open Graph variant: 1200×630, hotspot-aware, absolute.
- *
- * LinkedIn is the whole reason this project exists, and it wants a 1.91:1 card.
+ * The Open Graph variant: an exact 1200×627 canvas with the whole photograph
+ * contained inside it. `fit=fill` preserves the source aspect ratio, `pad=40`
+ * guarantees headroom and `bg` fills the remaining canvas with brand ink.
+ * No hotspot crop is applied, so composite portraits keep every guest visible.
  */
 export function ogImageUrl(image: SanityImageLike | string | null | undefined): string | null {
-  return imageUrl(image, { width: 1200, height: 630, fit: "crop" });
+  const url = imageUrl(image, { width: 1200, height: 627, fit: "fill", quality: 85 });
+  if (!url) return null;
+
+  const shareUrl = new URL(url);
+  shareUrl.searchParams.set("pad", "40");
+  shareUrl.searchParams.set("bg", "1c1b18");
+  shareUrl.searchParams.set("fm", "jpg");
+  shareUrl.searchParams.delete("auto");
+  return shareUrl.toString();
 }
