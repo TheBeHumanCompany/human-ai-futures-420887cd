@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Open
+- Make https://thebehumancompany.com the only public-facing address — stopped before migration changes because registrar control and the correct Vercel project cannot be independently verified from this workspace. Public checks confirm GoDaddy nameservers, apex A record 216.150.1.1, www CNAME to the apex, and the current Be Human site served by Vercel with .ca canonicals. No Vercel account connection or token is available. Requires Vercel project/repository and domain-assignment verification before any deployment; keep the .ca site, email DNS, broader SEO audit and podcast share-image fix untouched meanwhile.
 - Verify approved SEO fixes on thebehumancompany.ca — blocked by its separate Vercel deployment still serving the previous code. Domain status confirms it is not connected to this Lovable project; Lovable publication is complete and fully verified.
 - Google indexing audit — blocked until the connected Search Console account exposes a verified property for thebehumancompany.ca.
 - New episode summary wording for Anya & Niki — the page already mirrors Sanity word for word; waiting on Maya's new text (or the field she wrote it in).
