@@ -41,6 +41,13 @@ const PAY_FULL_HREF = "https://buy.stripe.com/fZu4gA8OD8hPbjkfD23F613";
 const PAY_INSTALLMENTS_HREF = "https://buy.stripe.com/eVqeVe6Gvbu11IK2Qg3F612";
 const TALK_TO_SHANE_HREF = "https://calendly.com/thebehumancompany/the-next-generation-ceo";
 export const INSTALLMENT_AMOUNT = 1850;
+export const ENROLLMENT_DEADLINE = "2026-12-31";
+const ENROLLMENT_DEADLINE_LABEL = new Intl.DateTimeFormat("en-US", {
+  weekday: "long",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${ENROLLMENT_DEADLINE}T00:00:00Z`));
 
 // The custom-domain proxy does not serve /__l5e; keep original asset pointers
 // and resolve them through the public deployment that serves their binaries.
@@ -341,7 +348,7 @@ function CeoPage() {
               ["Seats", "8 CEOs"],
               ["Your guide", "Your own Chief AI Officer"],
               ["Format", "24 live sessions"],
-              ["Enrollment closes", "Friday, December 11"],
+              ["Enrollment closes", ENROLLMENT_DEADLINE_LABEL],
             ].map(([k, v]) => (
               <div key={k} className="py-5 lg:px-6 lg:first:pl-0">
                 <dt className="type-label-caps text-lime">{k}</dt>
@@ -372,7 +379,7 @@ function CeoPage() {
             <p className="ceo-offer-label hidden type-label-caps">The offer</p>
             <p className="type-h4-caps text-ink"><span className="whitespace-nowrap">Eight CEOs. Your own Chief AI Officer.</span><br className="lg:hidden" /><span className="hidden lg:inline"> </span>24 live sessions</p>
             <P>
-              Only eight seats, and only one company per industry. Enrollment closes Friday, December 11, and your assessments start the day you join.
+              Only eight seats, and only one company per industry. Enrollment closes {ENROLLMENT_DEADLINE_LABEL}, and your assessments start the day you join.
             </P>
             </div>
             <div className="ceo-intro-ctas">
@@ -898,7 +905,7 @@ function CeoPage() {
       {/* ENROLL */}
       <section id="enroll" className="ceo-supporting section-ink grain scroll-mt-20">
         <div className={`${SHELL} py-20 lg:py-28`}>
-          <Label>Enrollment closes Friday, December 11</Label>
+          <Label>{`Enrollment closes ${ENROLLMENT_DEADLINE_LABEL}`}</Label>
           <P className="mt-4 text-foreground/80">Or sooner, the moment all eight seats are filled. Your personal assessments start the day you join, and the live group sessions begin Monday, January 4. Seats are confirmed in the order they’re reserved, and only one company per industry gets in.</P>
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
             <div>
@@ -962,7 +969,7 @@ function CeoPage() {
           </div>
           <div className="mt-6 max-w-[80ch] border-l-2 border-lime pl-5 leading-[1.65] text-cream/80">
             <p className="font-sans text-[clamp(1rem,1.3vw,1.125rem)] font-semibold leading-[1.65] text-pretty">
-              Enrollment closes <span className="font-bold text-lime">Friday, December 11</span>, or sooner when the eight seats fill.
+              Enrollment closes <span className="font-bold text-lime">{ENROLLMENT_DEADLINE_LABEL}</span>, or sooner when the eight seats fill.
             </p>
             <p className="mt-3 font-sans text-[clamp(1rem,1.3vw,1.125rem)] font-normal leading-[1.65]">
               Your assessments start the day you join.

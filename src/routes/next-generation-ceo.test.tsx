@@ -1,11 +1,22 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { INSTALLMENT_AMOUNT, PaymentCtas } from "./next-generation-ceo";
+import { ENROLLMENT_DEADLINE, INSTALLMENT_AMOUNT, PaymentCtas } from "./next-generation-ceo";
 
 const PAY_FULL_URL = "https://buy.stripe.com/fZu4gA8OD8hPbjkfD23F613";
 const PAY_INSTALLMENTS_URL = "https://buy.stripe.com/eVqeVe6Gvbu11IK2Qg3F612";
 const CALENDLY_URL = "https://calendly.com/thebehumancompany/the-next-generation-ceo";
+
+describe("Next Generation CEO enrollment", () => {
+  test("enrollment ends on Thursday, December 31, 2026", () => {
+    expect(ENROLLMENT_DEADLINE).toBe("2026-12-31");
+    const deadline = new Date(`${ENROLLMENT_DEADLINE}T00:00:00Z`);
+    expect(deadline.getUTCFullYear()).toBe(2026);
+    expect(deadline.getUTCMonth()).toBe(11);
+    expect(deadline.getUTCDate()).toBe(31);
+    expect(deadline.getUTCDay()).toBe(4);
+  });
+});
 
 describe("Next Generation CEO payment calls-to-action", () => {
   test("each of the two installments costs $1,850", () => {

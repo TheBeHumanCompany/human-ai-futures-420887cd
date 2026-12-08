@@ -30,6 +30,7 @@ The scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki. Do
 - At 1200px and above, use one CEO case-study grid with the quote above its image on the left and all story/results blocks in one right column; smaller screens retain the original order.
 - Keep Blueprint assessment composition in its own desktop-only styling scope so deliverables and smaller-screen layouts remain independent.
 - Resolve CEO asset-pointer photos through the public Lovable deployment origin because the custom domain does not proxy `/__l5e/assets-v1/` paths.
+- Derive every CEO enrollment deadline label from the route's single ISO date using UTC formatting so sections stay consistent across time zones.
 - Keep public canonicals and social URLs self-referencing on leaf routes using the shared origin; root image tags must not override page-specific share photos.
 - Read sitemap membership from the public Sanity API in stable ID cursor pages with published perspective and a five-minute HTTP cache; reject partial or malformed results so publication growth cannot silently remove URLs.
 - Keep podcast archive page and batch size in validated URL search state with server-rendered links; crawlers must reach older episodes without button-only interactions.
