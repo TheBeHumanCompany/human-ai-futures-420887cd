@@ -68,7 +68,8 @@ export function EpisodeMetaStamp({ episode }: { episode: EpisodeListItem }) {
  */
 export function EpisodeMediaCard({ episode }: { episode: EpisodeListItem }) {
   const slug = episode.slug.current;
-  const focusX = guestProfile(episode.episodeNumber).imageFocusX;
+  // Greg's source is uncropped; shift only his narrow archive-card framing.
+  const focusX = episode.episodeNumber === 113 ? "78%" : guestProfile(episode.episodeNumber).imageFocusX;
 
   return (
     <li className="group h-full">
