@@ -36,3 +36,4 @@ The scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki. Do
 - Keep podcast archive page and batch size in validated URL search state with server-rendered links; crawlers must reach older episodes without button-only interactions.
 - Share only a sized rendition of the episode hero's existing photo, and derive missing excerpts from existing summary text for metadata only; this preserves authored content and avoids unrelated share imagery.
 - Treat related-episode reads as optional independently of the main episode read; secondary outages must not make a valid episode unavailable.
+- The Sanity episode schema now permits approved direct remote management; keep its Books definition consistent with the local Studio source so authored link labels remain portable across deployment methods.
